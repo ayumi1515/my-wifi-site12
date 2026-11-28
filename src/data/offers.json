@@ -425,5 +425,31 @@
     },
     "note": "銀行振込が必要な支払い（請求書など）を、手持ちのカードで払えるサービス。手数料はVisa・Mastercardが3%、JCBが3.5%（税込）、11,000円未満は一律360円（税込）。自分あての振込や借金の返済には使えません（2026年11月27日に公式サイトで確認）。",
     "guideSlugs": []
+  },
+  {
+    "id": "rental-wifi-yasan",
+    "name": "WiFiレンタル屋さん",
+    "officialUrl": "https://www.rental-store.jp/",
+    "affiliate": {
+      "href": "https://px.a8.net/svt/ejp?a8mat=4BGWQ9+39VVBU+42XQ+5ZU2A",
+      "label": "WiFiレンタル屋さんの料金と受け取り方を見る",
+      "pixel": "https://www15.a8.net/0.gif?a8mat=4BGWQ9+39VVBU+42XQ+5ZU2A",
+      "banner": null
+    },
+    "note": "国内用のポケットWi-Fi・ホームルーターを1日単位で借りられる店（運営：株式会社ジェイフィールド）。公式では、SoftBank 601HW（20GB/月）が1日390円・1か月パック5,850円から（税込・通信料込み）。送料は往復1,100円（ホームルーターは1,430円）。返却は同封のレターパックでポストに入れるだけで、期限はレンタル終了日の翌朝8時。17時までの注文で当日発送（北海道・山口・九州・沖縄は最短翌日に届かない）。延長の注文をせずに返し忘れると1日880円の延滞金（2026年11月29日に公式サイトで確認）。",
+    "guideSlugs": []
+  },
+  {
+    "id": "rental-wifi-dotcom",
+    "name": "WiFiレンタルどっとこむ",
+    "officialUrl": "https://www.wifi-rental.com/",
+    "affiliate": {
+      "href": "https://px.a8.net/svt/ejp?a8mat=4BGWQ9+3BO656+2JMM+TRVYQ",
+      "label": "WiFiレンタルどっとこむの料金と受け取り方を見る",
+      "pixel": "https://www13.a8.net/0.gif?a8mat=4BGWQ9+3BO656+2JMM+TRVYQ",
+      "banner": null
+    },
+    "note": "国内用のポケットWi-Fiを1日単位で借りられるサービス（運営：株式会社ビジョン）。公式では、1日440円から（機種と日数で変わる・税込・通信料込み）。受け取りの送料は1台550円、ポストで返すと返却手数料517円。宅配・コンビニ・空港（鹿児島空港・福岡空港など）で受け取り・返却ができる。本州・四国・九州は最短翌日に届く。返す日を過ぎると手続きなしで自動で延長され、その分の料金がかかる（2026年11月29日に公式サイトで確認）。",
+    "guideSlugs": []
   }
 ]

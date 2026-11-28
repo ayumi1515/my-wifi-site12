@@ -8,7 +8,8 @@ import AffiliateButton from './AffiliateButton.astro';
 import regional from '../data/regional-fiber.json';
 import { areaTiers, resolveList, resolveProduct } from '../lib/products';
 import { phrases } from '../lib/phrases';
-const ph = (t: string) => phrases(t).map((w) => `<span class="phrase">${w}</span>`).join('');
+// 見出しは「｜」の後ろでも区切る（スマホの幅で1つのまとまりが長くなりすぎないように）
+const ph = (t: string) => t.split(/(?<=｜)/).flatMap((s) => phrases(s)).map((w) => `<span class="phrase">${w}</span>`).join('');
 
 interface Props { prefCode: string; prefName: string; placeName: string }
 const { prefCode, prefName, placeName } = Astro.props;
@@ -23,7 +24,7 @@ const shortTerm = resolveList(areaTiers.shortTerm.items as string[]);
 ---
 <section class="area-tiers" aria-labelledby="area-tiers-title">
   <h2 id="area-tiers-title">{placeName}で使い方から選ぶ、ネット回線の3つの種類</h2>
-  <p class="at-lead"><strong>{placeName}で迷ったら、決め手は3つ。何年住むか、工事ができるか、家族のスマホの会社。</strong>下の3つから、いまの暮らしに近いものを選んでください。（料金は、公式・申込み窓口で確かめた通常の月額）</p>
+  <p class="at-lead"><strong>{placeName}で迷ったら、決め手は3つ。何年住むか、工事ができるか、家族のスマホの会社。</strong>下の3つから、いまの暮らしに近いものを選んでください。（料金は、公式・申込み窓口で確かめた通常の料金）</p>
 
   <div class="at-tier">
     <h3><span class="at-num">1</span><span set:html={ph(areaTiers.fixed.title)} /></h3>
