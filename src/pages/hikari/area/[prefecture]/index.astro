@@ -18,6 +18,7 @@ const crumbs = [{ name: '総合トップ', href: '/' }, { name: '全国の提供
 const sourceLabel = nationalAreaSource.label ?? nationalAreaSource.title ?? '公的な市区町村情報';
 const sourceDate = nationalAreaSource.asOf ?? nationalAreaSource.checkedAt;
 const hasBbiq = ((regional.prefectures as Record<string, { name: string }[]>)[p.code] ?? []).some((l) => l.name === 'BBIQ');
+const hasCommufa = ((regional.prefectures as Record<string, { name: string }[]>)[p.code] ?? []).some((l) => l.name === 'コミュファ光');
 ---
 <Base title={`${p.name}の光回線・Wi-Fi【2026年11月確認】市区町村別の提供エリアと公式の確認先`} description={`${p.name}の市区町村・行政区を公的データで掲載。${ntt.name}を原則とする確認先、光回線とホームルーターの公式エリア案内、建物ごとの確認手順をまとめました。`} pr={false} jsonLd={[breadcrumbLd(SITE.url, crumbs)]}>
   <div class="national-area-page site-container">
@@ -43,6 +44,7 @@ const hasBbiq = ((regional.prefectures as Record<string, { name: string }[]>)[p.
       <p>光回線の1ギガと10ギガ、ホームルーターの4Gと5Gは同じ提供範囲とは限りません。希望するプランを指定して確認してください。</p>
     </section>
     {hasBbiq && <aside class="compare-link"><p>{p.name}ではBBIQ（九州電力グループの光回線）も提供されています。</p><a href="/guides/bbiq-vs-biglobe-hikari/">BBIQとビッグローブ光の料金・電気セット割を比較</a><span>（鹿児島の料金を例に比較）</span></aside>}
+    {hasCommufa && <aside class="compare-link"><p>{p.name}ではコミュファ光（中部電力グループの光回線）も提供されています（一部の地域の場合があります）。</p><a href="/guides/commufa-vs-docomo-hikari/">コミュファ光とドコモ光のセット割・工事費を比較</a><span>（家族3台の割引額も計算）</span></aside>}
     <NationalMunicipalityList prefecture={p} />
     <NationalInternetChecks region={p.nttRegion} />
     <section id="building-check" class="building-check" aria-labelledby="building-check-title">

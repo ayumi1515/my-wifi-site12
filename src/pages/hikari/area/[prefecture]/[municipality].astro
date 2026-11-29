@@ -31,6 +31,7 @@ const localCov = localCovRaw == null ? null : (Number.isInteger(localCovRaw) ? `
 const lines = (regional.prefectures as Record<string, { name: string; url: string; note?: string }[]>)[p.code] ?? [];
 const regionalChecked = regional.checkedAt.replace(/-/g, '/');
 const hasBbiq = lines.some((l) => l.name === 'BBIQ');
+const hasCommufa = lines.some((l) => l.name === 'コミュファ光');
 const faqs = [
   ...(localCov ? [{ q: `${m.name}で光回線は使えますか？`, a: `総務省の推計では、${m.name}で光回線（光ファイバー）を使える世帯は約${localCov}%です（2025年3月末時点）。実際に使えるかは住所と建物の設備で決まるため、申し込む前に公式のエリア検索で確かめてください。` }] : []),
   { q: `${m.name}の光回線は、NTT東日本と西日本のどちらで確かめますか？`, a: `原則は${ntt.name}の提供エリア検索で確かめます。県境などの一部の地域は区分が異なるため、最後は使う住所で確認してください。` },
@@ -77,7 +78,7 @@ const crumbs = [{ name: '総合トップ', href: '/' }, { name: '全国の提供
     </section>
     <section class="municipality-next" aria-labelledby="municipality-next-title">
       <h2 id="municipality-next-title">確認結果に合わせて、次に見ること</h2>
-      <div><article><h3>光回線を利用できる場合</h3><p>月額だけでなく、必要なオプション・工事費・開通日・やめるときの支払いも見積りに入れて比べます。</p>{hasBbiq && <p><a href="/guides/bbiq-vs-biglobe-hikari/">BBIQとビッグローブ光の料金・電気セット割を比較</a>（鹿児島の料金を例に比較）</p>}</article><article><h3>光回線の工事が難しい場合</h3><p>公式の電波エリアと設置住所の申込み可否を確認します。ホームルーターの端末代や途中解約時の残額も比較してください。</p><p><a href="/hikari/home-router/">工事なしで使えるホームルーターの条件を見る</a></p></article></div>
+      <div><article><h3>光回線を利用できる場合</h3><p>月額だけでなく、必要なオプション・工事費・開通日・やめるときの支払いも見積りに入れて比べます。</p>{hasBbiq && <p><a href="/guides/bbiq-vs-biglobe-hikari/">BBIQとビッグローブ光の料金・電気セット割を比較</a>（鹿児島の料金を例に比較）</p>}{hasCommufa && <p><a href="/guides/commufa-vs-docomo-hikari/">コミュファ光とドコモ光のセット割・工事費を比較</a>（家族3台の割引額も計算）</p>}</article><article><h3>光回線の工事が難しい場合</h3><p>公式の電波エリアと設置住所の申込み可否を確認します。ホームルーターの端末代や途中解約時の残額も比較してください。</p><p><a href="/hikari/home-router/">工事なしで使えるホームルーターの条件を見る</a></p></article></div>
     </section>
     <section class="municipality-faq" aria-labelledby="municipality-faq-title">
       <h2 id="municipality-faq-title">{m.name}のネット回線 よくある質問</h2>
