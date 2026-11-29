@@ -11,10 +11,60 @@ const explain = [
   { title: 'バッテリーと使える期間', body: 'バッテリー最大容量の記載があるか、保証対象かを見ます。OSとアプリの更新への対応も、今後使う期間に合わせて確認してください。', checks: ['バッテリー状態の記載と保証の扱い', '必要なら交換費用を含めた予算', 'OS更新の対象と使いたいアプリの対応'] },
   { title: '赤ロム保証・返品の条件', body: 'ネットワーク利用制限がかかると、携帯回線を使えなくなることがあります。保証の対象・期間・返金や交換の条件を、購入前に確認しましょう。', checks: ['ネットワーク利用制限の状態と保証', '初期不良の連絡期限と返送費用', '購入者都合の返品可否と、必要な証明'] },
 ];
+const rows = [
+  { name: 'メルカリ（個人どうしの売り買い）', price: '約20,000円', priceNote: '売り切れの中央値（よく売れる帯 17,600〜31,800円）', warranty: '店の保証はなし', redrom: '出品者の説明を読み、届いたらすぐ自分で確かめる', ship: '出品ごとにちがう', returns: '出品者との話し合い', checked: '2026/11/27' },
+  { name: 'イオシス', price: '30,800円', priceNote: 'Bランク（Aは34,800円）。送料640円は別', warranty: '3か月（交換か返金）', redrom: '期間の決まりなし（交換か全額返金）', ship: '640円（全国一律）', returns: '会員・条件つきで到着7日以内なら可', checked: '2026/11/29' },
+  { name: 'ゲオ（オンラインストア）', price: '30,848円', priceNote: 'Bランク・セール中の価格（Aは32,472円）', warranty: '到着から30日', redrom: '期間の決まりなし（交換か返金）', ship: '2,000円以上は無料', returns: '自分の都合の返品は不可', checked: '2026/11/29' },
+  { name: 'ダイワンテレコム（楽天市場店）', price: '30,800円', priceNote: 'Bランク・送料込み（在庫は1台だけ）', warranty: '6か月（レビューを書くと1年）', redrom: '購入後、期限なし（同等品と交換）', ship: '無料', returns: '自分の都合の返品は不可', checked: '2026/11/29' },
+  { name: 'mmoba', price: '29,980円', priceNote: 'Cランク・整備済み品（Aは35,850円）。互換部品の場合あり', warranty: '1か月（レビューで1年延長。延長分は代金の30%返金）', redrom: '永久保証（返金か交換）', ship: '無料（離島などは追加あり）', returns: '自分の都合の返品は不可', checked: '2026/11/29' },
+];
 const related = [
   { href: '/mobile/', title: '合わせて使うSIMを選ぶ', body: '端末を決める前に、対応機種・回線・SIMの種類を公式で確認します。' },
   { href: '/security/', title: '購入後のセキュリティ', body: 'OS更新や基本設定と、追加する保護機能の条件を確認します。' },
   { href: '/hikari/area/', title: '自宅のWi-Fiも確認', body: '自宅で使うネット回線を、住所と建物の設備から確かめます。' },
 ];
 ---
-<RelatedServiceHub category="used" path="/used-smartphones/" title="中古スマホ販売店を比較｜状態・バッテリー・赤ロム保証の確認方法" description="mmoba・ダイワンテレコム・イオシス・ゲオの公式情報から、中古スマホ購入前の確認点を整理。価格だけでなく状態・付属品・バッテリー・初期不良と赤ロム保証を比較します。" eyebrow="中古スマホ" heading="価格だけで決めず、状態と保証を確かめて選ぶ。" lead="中古スマホは、同じ機種でも状態・容量・保証で条件が変わります。端末と回線の対応を確認し、商品ページに書かれた状態と購入後の対応まで比べましょう。" services={usedPhoneShops} intro={intro} explainTitle="中古スマホは、この3点を商品ごとに確認" explain={explain} related={related} />
+<RelatedServiceHub category="used" path="/used-smartphones/" title="中古スマホ販売店を比較｜状態・バッテリー・赤ロム保証の確認方法" description="mmoba・ダイワンテレコム・イオシス・ゲオの公式情報から、中古スマホ購入前の確認点を整理。価格だけでなく状態・付属品・バッテリー・初期不良と赤ロム保証を比較します。" eyebrow="中古スマホ" heading="価格だけで決めず、状態と保証を確かめて選ぶ。" lead="中古スマホは、同じ機種でも状態・容量・保証で条件が変わります。端末と回線の対応を確認し、商品ページに書かれた状態と購入後の対応まで比べましょう。" services={usedPhoneShops} intro={intro} explainTitle="中古スマホは、この3点を商品ごとに確認" explain={explain} related={related}>
+  <section slot="summary" class="used-summary" aria-labelledby="used-summary-title">
+    <h2 id="used-summary-title">iPhone 12 64GBを、メルカリと専門店でくらべる（税込）</h2>
+    <p class="used-lead"><strong>専門店のいちばん安いBランクは30,800円。メルカリで売れた値段の中央値（約20,000円）より、約10,800円高くなります。</strong>この差で買えるのは、保証と、赤ロム（携帯の電波が使えなくなる端末）になったときの交換・返金です。ダイワンテレコムの6か月保証なら、1か月あたり約1,800円の計算です。</p>
+    <p class="used-hint">← 表は横にスクロールできます →</p>
+    <div class="used-table-wrap" tabindex="0" aria-label="横にスクロールできます">
+      <table class="used-table">
+        <thead><tr><th scope="col">買う場所</th><th scope="col">いま買える値段</th><th scope="col">店の保証</th><th scope="col">赤ロムの保証</th><th scope="col">送料</th><th scope="col">自分の都合の返品</th><th scope="col">調べた日</th></tr></thead>
+        <tbody>
+          {rows.map((r) => <tr><th scope="row">{r.name}</th><td><strong>{r.price}</strong><small>{r.priceNote}</small></td><td>{r.warranty}</td><td>{r.redrom}</td><td>{r.ship}</td><td>{r.returns}</td><td>{r.checked}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="used-note">メルカリは、しらべまとめ帳が2026年11月27日に「売り切れ」の出品（新しい順に最大240件）を見て出した中央値です（目立った傷なしのiPhone 12は約21,000円）。アクセサリーや部品だけの出品は除きましたが、状態・付属品はばらばらです。専門店は、各店の公式通販で2026年11月29日の14時台に見た、SIMフリーまたはSIMロック解除済みの中古の在庫の値段です。在庫・値段・セールは毎日変わります。4店とも、バッテリーの減りは保証の対象外です。</p>
+    <div class="used-cases">
+      <article><h3>メルカリが向いている人</h3><ul><li>届いたらすぐに、端末の識別番号（IMEI）で利用制限を自分で確かめられる</li><li>傷や電池の減りを、写真と説明から判断できる</li><li>約1万円安いかわりに、店の保証がないことを受け入れられる</li></ul></article>
+      <article><h3>専門店が向いている人</h3><ul><li>はじめて中古スマホを買う、または家族の分を買う</li><li>赤ロムになったときの交換・返金を、期限なしで約束してほしい</li><li>届いてすぐの不具合に、交換か返金で対応してほしい</li></ul></article>
+    </div>
+  </section>
+</RelatedServiceHub>
+<style>
+  .used-summary { margin-top: 24px; padding: 20px; border: 2px solid #175d50; border-radius: 10px; background: #f4faf5; }
+  .used-summary h2 { font-size: 21px; font-weight: 800; line-height: 1.6; color: #173d2b; }
+  .used-lead { margin-top: 8px; font-size: 15px; line-height: 1.9; color: #3f5548; }
+  .used-lead strong { color: #173d2b; }
+  .used-table-wrap { margin-top: 12px; overflow-x: auto; }
+  .used-hint { display: none; margin-top: 10px; font-size: 12px; color: #5d6f63; }
+  @media (max-width: 900px) { .used-hint { display: block; } }
+  .used-table { width: 100%; min-width: 960px; border-collapse: collapse; background: #fff; font-size: 14px; line-height: 1.7; }
+  .used-table th, .used-table td { border: 1px solid #d3e1d7; padding: 9px 10px; text-align: left; vertical-align: top; }
+  .used-table thead th { background: #e8f2eb; font-size: 13px; color: #2f4d3d; white-space: nowrap; }
+  .used-table tbody th { min-width: 160px; font-weight: 700; color: #173d2b; }
+  .used-table td:nth-child(2) { min-width: 180px; }
+  .used-table strong { display: block; font-size: 17px; color: #175d50; }
+  .used-table small { display: block; font-size: 12px; color: #5d6f63; }
+  .used-table td:last-child { white-space: nowrap; }
+  .used-note { margin-top: 10px; font-size: 12.5px; line-height: 1.8; color: #5d6f63; }
+  .used-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .used-cases article { padding: 14px 16px; border: 1px solid #d3e1d7; border-radius: 8px; background: #fff; }
+  .used-cases h3 { font-size: 16px; font-weight: 800; color: #175d50; }
+  .used-cases ul { list-style: disc; padding-left: 18px; margin-top: 6px; }
+  .used-cases li { font-size: 14px; line-height: 1.8; color: #3f5548; margin-top: 4px; }
+  @media (max-width: 700px) { .used-summary { padding: 16px; } .used-summary h2 { font-size: 19px; } .used-cases { grid-template-columns: 1fr; } }
+</style>
