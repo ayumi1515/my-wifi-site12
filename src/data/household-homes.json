@@ -76,7 +76,7 @@
     },
     {
       "id": "softbank-hikari",
-      "name": "SoftBank 光 1ギガ",
+      "name": "SoftBank 光＋ 1ギガ",
       "kind": "fiber",
       "prefectures": null,
       "buildings": [
@@ -107,13 +107,17 @@
         {
           "label": "おうち割の指定オプション",
           "url": "https://www.softbank.jp/support/faq/view/14699"
+        },
+        {
+          "label": "新規お申し込みで回線工事費割引キャンペーン",
+          "url": "https://www.softbank.jp/internet/campaigns/list/sbhikari-koujihi-2026/"
         }
       ],
       "constructionLabel": "開通工事あり（建物の設備で、作業員が来るかどうかが決まる）",
       "contractLabel": "2年自動更新",
       "goodFor": "ソフトバンク・ワイモバイルを使っていて、工事ができる家",
-      "benefitLabel": "派遣工事費47,520円。11月30日申込み分までは、7カ月目から1,980円×24回を月額から割引（12月以降の申込みは条件を確認）",
-      "benefitCheckedAt": "2026-11-22",
+      "benefitLabel": "派遣工事費47,520円。工事費割引のキャンペーン（終了日は未定）で、7カ月目から1,980円×24回を月額から割引。31カ月目まで使うと工事費は実質0円（自動更新なしプランは対象外）",
+      "benefitCheckedAt": "2026-11-29",
       "priceNote": "※税込・プロバイダ料込みの通常月額（2年自動更新）。セット割はスマホ料金から割引"
     },
     {

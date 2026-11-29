@@ -49,7 +49,7 @@ const tabs = tabDefs.map((t) => {
       return { h, discounts };
     })
     .filter((x) => (t.brandIds.length ? x.discounts.length > 0 : true))
-    .sort((a, b) => (a.h.monthly.house ?? 99999) - (b.h.monthly.house ?? 99999))
+    .sort((a, b) => ((a.h.decemberMonthly ?? a.h.monthly).house ?? 99999) - ((b.h.decemberMonthly ?? b.h.monthly).house ?? 99999))
     .slice(0, t.brandIds.length ? 4 : 3)
     .sort((a, b) => (a.h.kind === b.h.kind ? 0 : a.h.kind === 'fiber' ? -1 : 1));
   return { ...t, list };
@@ -158,8 +158,8 @@ const collectionLd = { '@context': 'https://schema.org', '@type': 'CollectionPag
                     <p class="net-kind">{h.kind === 'fiber' ? '光回線' : 'ホームルーター（工事なし）'}{h.prefectures && <span class="net-area">{h.prefectures.map(prefName).join('・')}で確認</span>}</p>
                     <h3>{h.name}</h3>
                     <dl class="net-price">
-                      <div><dt>戸建て</dt><dd>{h.monthly.house != null ? <><strong>{yen(h.monthly.house)}</strong>/月</> : '対象外'}</dd></div>
-                      <div><dt>マンション</dt><dd>{h.monthly.mansion != null ? <><strong>{yen(h.monthly.mansion)}</strong>/月</> : '対象外'}</dd></div>
+                      <div><dt>戸建て</dt><dd>{(h.decemberMonthly ?? h.monthly).house != null ? <><strong>{yen((h.decemberMonthly ?? h.monthly).house!)}</strong>/月</> : '対象外'}</dd></div>
+                      <div><dt>マンション</dt><dd>{(h.decemberMonthly ?? h.monthly).mansion != null ? <><strong>{yen((h.decemberMonthly ?? h.monthly).mansion!)}</strong>/月</> : '対象外'}</dd></div>
                     </dl>
                     <p class="net-price-note">{h.priceNote}</p>
                     <ul class="net-set">{discounts.map((d) => <li><span>{d.brand}のセット割</span>スマホ1台につき<strong>最大{yen(d.max)}</strong>/月引き{d.exclusive && '（家族割と併用不可のプランあり）'}</li>)}</ul>
@@ -176,7 +176,7 @@ const collectionLd = { '@context': 'https://schema.org', '@type': 'CollectionPag
                       <summary>料金・セット割の条件の詳細を見る</summary>
                       <ul>
                         {(h.requiredBundleOptionMonthly ?? 0) > 0 && <li>セット割には、月{yen(h.requiredBundleOptionMonthly ?? 0)}のオプションが必要です。</li>}
-                        {h.decemberMonthly && <li>2026年12月以降は、戸建て{h.decemberMonthly.house != null ? yen(h.decemberMonthly.house) : '-'}・マンション{h.decemberMonthly.mansion != null ? yen(h.decemberMonthly.mansion) : '-'}に改定（契約によって適用の月がちがいます）。</li>}
+                        {h.decemberMonthly && <li>2026年12月からの料金です（11月までは戸建て{h.monthly.house != null ? yen(h.monthly.house) : '-'}・マンション{h.monthly.mansion != null ? yen(h.monthly.mansion) : '-'}）。11月までに契約した人は、契約によって新しい料金になる月がちがいます。</li>}
                         {homeData.homes.find((x) => x.id === h.id)?.note && <li>{homeData.homes.find((x) => x.id === h.id)?.note}</li>}
                       </ul>
                       <p class="net-src">出典：{homeData.homes.find((x) => x.id === h.id)?.sources?.map((s, k) => <>{k > 0 && '・'}<a href={s.url} target="_blank" rel="noopener">{s.label}</a></>)}（{checked}確認・税込）</p>
