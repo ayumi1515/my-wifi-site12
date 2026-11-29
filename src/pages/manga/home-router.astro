@@ -1,0 +1,82 @@
+---
+// 工事なしのホームルーターを選ぶ縦読み漫画LP → /hikari/home-router/ の比較へ
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import MangaLp from '../../components/MangaLp.astro';
+import { chapters, worries, points, meta, speakers } from '../../data/manga-lp/home-router';
+import offers from '../../data/offers.json';
+import { breadcrumbLd, byId } from '../../lib/data';
+import { SITE } from '../../site.config.mjs';
+
+const path = '/manga/home-router/';
+const title = '工事なしでネットを始めたい！ホームルーターの選び方を漫画で｜賃貸・すぐ使いたい人へ';
+const description = '賃貸で光回線の工事ができない、すぐにネットを使いたい。コンセントに挿すだけのホームルーターで、先に確かめる3つ（電波エリア・月額と端末代・セット割）を縦読み漫画で3分。home 5G・SoftBank Air・BIGLOBE WiMAXの月額の表つき。';
+const crumbs = [{ name: '総合トップ', href: '/' }, { name: '工事なしのホームルーター', href: '/hikari/home-router/' }, { name: '漫画で見る選び方', href: path }];
+// 4コマ目の後の表：月額・端末代・セット割（providers.json と offers.json の公式確認の値。料金を直せばここも変わる）
+const jp = (d?: string) => (d ?? '').replace(/-/g, '/');
+const routerRows = ['home5g', 'softbank-air'].map((id) => byId(id)).filter((p) => p !== undefined).map((p) => {
+  const x = p as unknown as { name: string; house?: { label: string }; initialCost?: string; mobileSet?: string[]; checkedAt?: string };
+  const device = (x.initialCost ?? '').match(/(HR02|Airターミナル6)は([\d,]+円)/);
+  return { name: x.name, monthly: x.house?.label ?? '—', device: device ? `${device[2]}（割引・分割の条件あり）` : '申込先で確認', set: (x.mobileSet ?? []).join('、') || '—', checked: jp(x.checkedAt) };
+});
+const wimax = (offers as unknown as { offers?: { id: string }[] } | { id: string }[]);
+const wimaxList = (Array.isArray(wimax) ? wimax : wimax.offers ?? []) as { id: string; name: string }[];
+const wx = wimaxList.find((o) => o.id === 'biglobe-wimax') as { name: string; note?: string } | undefined;
+const wn = wx?.note ?? '';
+const pick = (re: RegExp) => wn.match(re)?.[1];
+const wd = wn.match(/(\d{4})年(\d+)月(\d+)日に公式で確認/);
+// WiMAXの数字は offers.json の note（公式で確認した文）から取り出す。取り出せないときは行を出さない
+const wimaxRow = wx && pick(/月額([\d,]+円)/) && pick(/ルーター代([\d,]+円)/) && wd ? { name: wx.name, monthly: pick(/月額([\d,]+円)/)!, discount: pick(/(翌月から\d+カ月は月[\d,]+円の値引き)/) ?? '', device: `${pick(/ルーター代([\d,]+円)/)}${pick(/申込手数料([\d,]+円)/) ? `（申込手数料${pick(/申込手数料([\d,]+円)/)}は別）` : ''}`, checked: `${wd[1]}/${wd[2].padStart(2, '0')}/${wd[3].padStart(2, '0')}` } : null;
+const articleLd = { '@context': 'https://schema.org', '@type': 'Article', headline: '工事なしでネットを始めたい！ホームルーターの選び方（漫画）', description, inLanguage: 'ja', mainEntityOfPage: `${SITE.url}${path}`, datePublished: '2026-11-29', dateModified: '2026-11-29', author: { '@type': 'Organization', name: SITE.operator, url: `${SITE.url}/about/` }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' } };
+---
+<Base title={title} description={description} jsonLd={[breadcrumbLd(SITE.url, crumbs), articleLd]}>
+  <div class="site-container">
+    <Breadcrumbs items={crumbs.map((c, i) => (i === crumbs.length - 1 ? { name: c.name } : c))} />
+    <MangaLp
+      base={meta.base}
+      kicker={meta.kicker}
+      title={meta.title}
+      lead={meta.lead}
+      heroAlt={meta.heroAlt}
+      worries={worries}
+      chapters={chapters}
+      points={points}
+      cta={{ href: '/hikari/home-router/', label: 'ホームルーターをくらべる', sub: '月額・端末代・契約の条件・セット割' }}
+      sticky={{ href: '/hikari/home-router/', label: 'ホームルーターをくらべる' }}
+      speakers={speakers}
+      pointsTitle={meta.pointsTitle}
+      fictionNote={meta.fictionNote}
+    >
+      <p class="mlp-more">数日〜1か月だけ使いたいなら、<a href="/manga/wifi-rental/">レンタルWi-Fiの漫画</a>もどうぞ。スマホとのセット割から選ぶなら、<a href="/shindan/#setwari">5問の診断</a>へ。</p>
+      <section slot="after-p4" class="mt-table" data-sticky-hide aria-labelledby="hr-table-title">
+        <h3 id="hr-table-title">工事なしで使える主なホームルーター（税込）</h3>
+        <div class="mt-wrap" tabindex="0" aria-label="横にスクロールできます">
+          <table>
+            <thead><tr><th scope="col">サービス</th><th scope="col">月額（通常）</th><th scope="col">端末代</th><th scope="col">スマホのセット割</th><th scope="col">確認日</th></tr></thead>
+            <tbody>
+              {routerRows.map((r) => <tr><th scope="row">{r.name}</th><td><strong>{r.monthly}</strong></td><td>{r.device}</td><td>{r.set}</td><td>{r.checked}</td></tr>)}
+              {wimaxRow && <tr><th scope="row">{wimaxRow.name}</th><td><strong>{wimaxRow.monthly}</strong>{wimaxRow.discount && <small>始めた{wimaxRow.discount}</small>}</td><td>{wimaxRow.device}</td><td>申込先で確認</td><td>{wimaxRow.checked}</td></tr>}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-note">各社の公式サイトで確認した料金です。端末代の割引を全部受けるには、長く使い続ける必要があるものがあります（home 5Gは購入月を含め49か月）。途中でやめるときの支払いと、住所の電波エリアは、比較のページと各社の窓口で確かめてください。</p>
+        <a href="/hikari/home-router/">契約の条件・注意まで比べる →</a>
+      </section>
+    </MangaLp>
+  </div>
+</Base>
+<style>
+  .mt-table { margin-top: 16px; padding: 14px; border: 2px solid #175d50; border-radius: 12px; background: #fff; scroll-margin-top: 12px; }
+  .mt-table h3 { font-size: 17px; font-weight: 800; line-height: 1.6; color: #173d2b; }
+  .mt-wrap { margin-top: 10px; overflow-x: auto; }
+  .mt-table table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+  .mt-table th, .mt-table td { border: 1px solid #d3e1d7; padding: 8px 10px; text-align: left; vertical-align: top; }
+  .mt-table thead th { background: #e8f2eb; font-size: 13px; color: #2f4d3d; }
+  .mt-table tbody th { font-weight: 700; color: #173d2b; background: #f7fbf8; }
+  .mt-table td strong { color: #175d50; font-size: 15px; white-space: nowrap; display: block; }
+  .mt-table td small { display: block; font-size: 12px; color: #5d6f63; }
+  .mt-note { margin-top: 8px; font-size: 12.5px; line-height: 1.8; color: #5d6f63; }
+  .mt-table a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 800; color: #175d50; text-decoration: underline; text-underline-offset: 3px; }
+  .mlp-more { margin-top: 14px; font-size: 14px; line-height: 1.8; color: #4f6a5a; }
+  .mlp-more a { color: #175d50; font-weight: 700; text-decoration: underline; }
+</style>

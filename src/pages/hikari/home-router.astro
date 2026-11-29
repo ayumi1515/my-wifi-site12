@@ -4,6 +4,7 @@ import ConnectivityManga from '../../components/ConnectivityManga.astro';
 import ProviderCard from '../../components/ProviderCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import OfferCard from '../../components/OfferCard.astro';
+import MangaTop from '../../components/MangaTop.astro';
 import { SITE } from '../../site.config.mjs';
 import { ranked, breadcrumbLd, jpDate, lastChecked } from '../../lib/data';
 const list = ranked('house', 'router');
@@ -14,6 +15,7 @@ const crumbs = [{ name: 'ホーム', href: '/' }, { name: '鹿児島県の光回
   jsonLd={[breadcrumbLd(SITE.url, crumbs)]}>
   <div class="mx-auto max-w-5xl px-4 pt-8">
     <Breadcrumbs items={crumbs.map((c, i) => (i === crumbs.length - 1 ? { name: c.name } : c))} />
+    <MangaTop id="home-router" compareLabel="ホームルーターの比較を見る ↓" />
     <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 leading-snug">工事なしで使えるネット（ホームルーター）</h1>
     <div class="prose-ja mt-4">
       <p>ホームルーターは、スマホと同じ電波を使う、置くだけのWi-Fiの機械です。工事がいらず、機械が届けばすぐに使い始められます。</p>

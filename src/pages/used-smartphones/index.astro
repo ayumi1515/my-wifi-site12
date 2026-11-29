@@ -1,6 +1,8 @@
 ---
 import RelatedServiceHub from '../../components/RelatedServiceHub.astro';
 import usedPhoneShops from '../../data/used-phone-shops.json';
+import { usedPhoneRows as rows } from '../../data/used-phone-prices';
+import MangaTop from '../../components/MangaTop.astro';
 const intro = [
   { title: '使いたい回線とOS更新を確認', body: '機種名だけでなく、型番・SIMの種類・回線の動作確認を見ます。OSの更新対象とアプリの対応も確かめてください。' },
   { title: '本体の状態と電池を確認', body: '同じ機種・容量でも、傷・付属品・バッテリーの状態で価格は変わります。商品ごとの記載と、保証に含まれる範囲を読みましょう。' },
@@ -11,13 +13,6 @@ const explain = [
   { title: 'バッテリーと使える期間', body: 'バッテリー最大容量の記載があるか、保証対象かを見ます。OSとアプリの更新への対応も、今後使う期間に合わせて確認してください。', checks: ['バッテリー状態の記載と保証の扱い', '必要なら交換費用を含めた予算', 'OS更新の対象と使いたいアプリの対応'] },
   { title: '赤ロム保証・返品の条件', body: 'ネットワーク利用制限がかかると、携帯回線を使えなくなることがあります。保証の対象・期間・返金や交換の条件を、購入前に確認しましょう。', checks: ['ネットワーク利用制限の状態と保証', '初期不良の連絡期限と返送費用', '購入者都合の返品可否と、必要な証明'] },
 ];
-const rows = [
-  { name: 'メルカリ（個人どうしの売り買い）', price: '約20,000円', priceNote: '売り切れの中央値（よく売れる帯 17,600〜31,800円）', warranty: '店の保証はなし', redrom: '出品者の説明を読み、届いたらすぐ自分で確かめる', ship: '出品ごとにちがう', returns: '出品者との話し合い', checked: '2026/11/27' },
-  { name: 'イオシス', price: '30,800円', priceNote: 'Bランク（Aは34,800円）。送料640円は別', warranty: '3か月（交換か返金）', redrom: '期間の決まりなし（交換か全額返金）', ship: '640円（全国一律）', returns: '会員・条件つきで到着7日以内なら可', checked: '2026/11/29' },
-  { name: 'ゲオ（オンラインストア）', price: '30,848円', priceNote: 'Bランク・セール中の価格（Aは32,472円）', warranty: '到着から30日', redrom: '期間の決まりなし（交換か返金）', ship: '2,000円以上は無料', returns: '自分の都合の返品は不可', checked: '2026/11/29' },
-  { name: 'ダイワンテレコム（楽天市場店）', price: '30,800円', priceNote: 'Bランク・送料込み（在庫は1台だけ）', warranty: '6か月（レビューを書くと1年）', redrom: '購入後、期限なし（同等品と交換）', ship: '無料', returns: '自分の都合の返品は不可', checked: '2026/11/29' },
-  { name: 'mmoba', price: '29,980円', priceNote: 'Cランク・整備済み品（Aは35,850円）。互換部品の場合あり', warranty: '1か月（レビューで1年延長。延長分は代金の30%返金）', redrom: '永久保証（返金か交換）', ship: '無料（離島などは追加あり）', returns: '自分の都合の返品は不可', checked: '2026/11/29' },
-];
 const related = [
   { href: '/mobile/', title: '合わせて使うSIMを選ぶ', body: '端末を決める前に、対応機種・回線・SIMの種類を公式で確認します。' },
   { href: '/security/', title: '購入後のセキュリティ', body: 'OS更新や基本設定と、追加する保護機能の条件を確認します。' },
@@ -25,6 +20,7 @@ const related = [
 ];
 ---
 <RelatedServiceHub category="used" path="/used-smartphones/" title="中古スマホ販売店を比較｜状態・バッテリー・赤ロム保証の確認方法" description="mmoba・ダイワンテレコム・イオシス・ゲオの公式情報から、中古スマホ購入前の確認点を整理。価格だけでなく状態・付属品・バッテリー・初期不良と赤ロム保証を比較します。" eyebrow="中古スマホ" heading="価格だけで決めず、状態と保証を確かめて選ぶ。" lead="中古スマホは、同じ機種でも状態・容量・保証で条件が変わります。端末と回線の対応を確認し、商品ページに書かれた状態と購入後の対応まで比べましょう。" services={usedPhoneShops} intro={intro} explainTitle="中古スマホは、この3点を商品ごとに確認" explain={explain} related={related}>
+  <MangaTop slot="top" id="used-phone" compareLabel="中古スマホのくらべ表を見る ↓" />
   <section slot="summary" class="used-summary" aria-labelledby="used-summary-title">
     <h2 id="used-summary-title">iPhone 12 64GBを、メルカリと専門店でくらべる（税込）</h2>
     <p class="used-lead"><strong>専門店のいちばん安いBランクは30,800円。メルカリで売れた値段の中央値（約20,000円）より、約10,800円高くなります。</strong>この差で買えるのは、保証と、赤ロム（携帯の電波が使えなくなる端末）になったときの交換・返金です。ダイワンテレコムの6か月保証なら、1か月あたり約1,800円の計算です。</p>

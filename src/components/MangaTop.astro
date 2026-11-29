@@ -13,7 +13,9 @@ import * as setwari from '../data/manga-lp/setwari';
 import * as kagoshima from '../data/manga-lp/kagoshima';
 import * as hkeitai from '../data/manga-lp/hkeitai';
 import * as copy from '../data/manga-lp/copy';
-const all = { card, sim, sagi, ransom, houjin, hcard, 'mise-net': miseNet, setwari, kagoshima, hkeitai, copy } as const;
+import * as usedPhone from '../data/manga-lp/used-phone';
+import * as homeRouter from '../data/manga-lp/home-router';
+const all = { card, sim, sagi, ransom, houjin, hcard, 'mise-net': miseNet, setwari, kagoshima, hkeitai, copy, 'used-phone': usedPhone, 'home-router': homeRouter } as const;
 interface Props { id: keyof typeof all; compareLabel?: string; compareSub?: string }
 const { id, compareLabel = '料金と条件の比較を見る ↓', compareSub = '漫画のあと、公式で確かめた料金と条件をそろえて比べます' } = Astro.props;
 const d = all[id];

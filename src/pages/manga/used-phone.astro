@@ -1,0 +1,73 @@
+---
+// 中古スマホをフリマと専門店でくらべる縦読み漫画LP → /used-smartphones/ のくらべ表へ
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import MangaLp from '../../components/MangaLp.astro';
+import { chapters, worries, points, meta, speakers } from '../../data/manga-lp/used-phone';
+import { usedPhoneRows } from '../../data/used-phone-prices';
+import { breadcrumbLd } from '../../lib/data';
+import { SITE } from '../../site.config.mjs';
+
+const path = '/manga/used-phone/';
+const title = '中古スマホ、どこで買う？フリマと専門店のちがいを漫画で｜赤ロム・保証・電池';
+const description = '子どものスマホを中古で買うとき、安いフリマと保証のある専門店のどちらがいい？値段の差で買えるもの（保証・赤ロムの交換や返金）と、電池・返品の注意を縦読み漫画で3分。iPhone 12 64GBの値段のくらべ表つき。';
+const crumbs = [{ name: '総合トップ', href: '/' }, { name: '中古スマホ', href: '/used-smartphones/' }, { name: '漫画で見る選び方', href: path }];
+// 4コマ目の後の表：メルカリと、専門店のうちいちばん安いBランク（値段は used-phone-prices.ts の1か所から）
+const mercari = usedPhoneRows[0];
+const shops = usedPhoneRows.slice(1).filter((r) => r.priceNote.startsWith('Bランク'));
+const yen = (t: string) => Number(t.replace(/[^\d]/g, ''));
+const fmt = (n: number) => n.toLocaleString('ja-JP');
+const cheapestB = Math.min(...shops.map((r) => yen(r.price)));
+const gap = cheapestB - yen(mercari.price);
+const articleLd = { '@context': 'https://schema.org', '@type': 'Article', headline: '中古スマホ、どこで買う？フリマと専門店のちがい（漫画）', description, inLanguage: 'ja', mainEntityOfPage: `${SITE.url}${path}`, datePublished: '2026-11-29', dateModified: '2026-11-29', author: { '@type': 'Organization', name: SITE.operator, url: `${SITE.url}/about/` }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' } };
+---
+<Base title={title} description={description} jsonLd={[breadcrumbLd(SITE.url, crumbs), articleLd]}>
+  <div class="site-container">
+    <Breadcrumbs items={crumbs.map((c, i) => (i === crumbs.length - 1 ? { name: c.name } : c))} />
+    <MangaLp
+      base={meta.base}
+      kicker={meta.kicker}
+      title={meta.title}
+      lead={meta.lead}
+      heroAlt={meta.heroAlt}
+      worries={worries}
+      chapters={chapters}
+      points={points}
+      cta={{ href: '/used-smartphones/', label: '中古スマホの店をくらべる', sub: '値段・保証・赤ロム・返品の条件を5つの買い方で' }}
+      sticky={{ href: '/used-smartphones/', label: '中古スマホの店をくらべる' }}
+      speakers={speakers}
+      pointsTitle={meta.pointsTitle}
+      fictionNote={meta.fictionNote}
+    >
+      <section slot="after-p4" class="mt-table" data-sticky-hide aria-labelledby="up-table-title">
+        <h3 id="up-table-title">iPhone 12 64GB：フリマと専門店の値段の差（税込）</h3>
+        <div class="mt-wrap" tabindex="0" aria-label="横にスクロールできます">
+          <table>
+            <thead><tr><th scope="col">買う場所</th><th scope="col">値段</th><th scope="col">店の保証</th><th scope="col">赤ロムのとき</th><th scope="col">調べた日</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">{mercari.name}</th><td><strong>{mercari.price}</strong></td><td>{mercari.warranty}</td><td>{mercari.redrom}</td><td>{mercari.checked}</td></tr>
+              {shops.map((r) => <tr><th scope="row">{r.name}</th><td><strong>{r.price}</strong></td><td>{r.warranty}</td><td>{r.redrom}</td><td>{r.checked}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-calc"><strong>{fmt(cheapestB)}円 − {mercari.price} ＝ 約{fmt(gap)}円。</strong>この差で買うのが、店の保証と、赤ロムのときの交換・返金です。</p>
+        <p class="mt-note">メルカリは2026年11月27日に売り切れの出品を見た中央値、専門店は各店の公式通販で2026年11月29日に見たBランクの値段です。在庫・値段・セールは毎日変わります。電池の減りは、どの店も保証の対象外でした。</p>
+        <a href="/used-smartphones/">5つの買い方の送料・返品まで比べる →</a>
+      </section>
+    </MangaLp>
+  </div>
+</Base>
+<style>
+  .mt-table { margin-top: 16px; padding: 14px; border: 2px solid #175d50; border-radius: 12px; background: #fff; scroll-margin-top: 12px; }
+  .mt-table h3 { font-size: 17px; font-weight: 800; line-height: 1.6; color: #173d2b; }
+  .mt-wrap { margin-top: 10px; overflow-x: auto; }
+  .mt-table table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+  .mt-table th, .mt-table td { border: 1px solid #d3e1d7; padding: 8px 10px; text-align: left; vertical-align: top; }
+  .mt-table thead th { background: #e8f2eb; font-size: 13px; color: #2f4d3d; }
+  .mt-table tbody th { font-weight: 700; color: #173d2b; background: #f7fbf8; }
+  .mt-table td strong { color: #175d50; font-size: 15px; white-space: nowrap; }
+  .mt-calc { margin-top: 10px; font-size: 14.5px; line-height: 1.8; color: #2f4d3d; }
+  .mt-calc strong { color: #c2410c; }
+  .mt-note { margin-top: 8px; font-size: 12.5px; line-height: 1.8; color: #5d6f63; }
+  .mt-table a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 800; color: #175d50; text-decoration: underline; text-underline-offset: 3px; }
+</style>
