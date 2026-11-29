@@ -184,6 +184,20 @@
           "main": true
         }
       ]
+    },
+    {
+      "id": "houjin-tsushin",
+      "name": "法人通信",
+      "kind": "法人携帯",
+      "status": "active",
+      "dataFrom": "offers.json",
+      "windows": [
+        {
+          "asp": "A8",
+          "programId": "s00000018938003",
+          "main": true
+        }
+      ]
     }
   ]
 }
