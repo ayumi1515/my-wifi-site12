@@ -26,8 +26,13 @@ const regionalGuides: Record<string, { href: string; label: string; who: string 
   'メガ・エッグ': { href: '/guides/megaegg-vs-docomo-hikari/', label: 'メガ・エッグとドコモ光のセット割・3年目からの月額を比較', who: '中国電力グループの光回線' },
 };
 const regionalGuide = ((regional.prefectures as Record<string, { name: string }[]>)[p.code] ?? []).map((l) => ({ name: l.name, ...regionalGuides[l.name] })).find((g) => g.href);
+import offersData from '../../../../data/offers.json';
+// 検索結果の説明文に出す、ポケットWi-Fiレンタルの1日の料金（offers.json の公式で確認した文から取り出す。取り出せないときは出さない）
+const rentalNote = ((offersData as unknown as { offers?: { id: string; note?: string }[] }).offers ?? (offersData as unknown as { id: string; note?: string }[])).find((o) => o.id === 'rental-wifi-yasan')?.note ?? '';
+const rentalFrom = rentalNote.match(/1日([\d,]+)円/)?.[1];
+const rentalText = rentalFrom ? `ポケットWi-Fiレンタル（1日${rentalFrom}円から・送料別）` : 'ポケットWi-Fiレンタル';
 ---
-<Base title={`${p.name}の光回線・Wi-Fi【2026年11月確認】市区町村別の提供エリアと公式の確認先`} description={`${p.name}の市区町村・行政区を公的データで掲載。${ntt.name}を原則とする確認先、光回線とホームルーターの公式エリア案内、建物ごとの確認手順をまとめました。`} pr={false} jsonLd={[breadcrumbLd(SITE.url, crumbs)]}>
+<Base title={`${p.name}の光回線・ポケットWi-Fiレンタル｜市区町村別の提供エリアと工事なしの選び方【2026年11月確認】`} description={`${p.name}の市区町村ごとに、光回線の提供エリアの確認先、工事なしのホームルーター、工事待ちや数日〜1か月の${rentalText}をまとめました。${ntt.name}を原則とする確認先つき（2026年11月に公式で確認）。`} pr={false} jsonLd={[breadcrumbLd(SITE.url, crumbs)]}>
   <div class="national-area-page site-container">
     <Breadcrumbs items={crumbs.map((c, i) => i === crumbs.length - 1 ? { name: c.name } : c)} />
     <header class="national-area-header">

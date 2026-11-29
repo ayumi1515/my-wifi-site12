@@ -49,8 +49,13 @@ const faqs = [
   { q: `${m.name}で光回線の工事ができないときは？`, a: `工事のいらないホームルーターも候補です。公式の電波エリアと設置住所の申込み可否、端末代や途中解約時の残額を確かめてから選びます。` },
 ];
 const crumbs = [{ name: '総合トップ', href: '/' }, { name: '全国の提供エリア確認', href: '/hikari/area/' }, { name: p.name, href: getPrefecturePath(p) }, { name: m.name, href: getMunicipalityPath(p, m) }];
+import offersData from '../../../../data/offers.json';
+// 検索結果の説明文に出す、ポケットWi-Fiレンタルの1日の料金（offers.json の公式で確認した文から取り出す。取り出せないときは出さない）
+const rentalNote = ((offersData as unknown as { offers?: { id: string; note?: string }[] }).offers ?? (offersData as unknown as { id: string; note?: string }[])).find((o) => o.id === 'rental-wifi-yasan')?.note ?? '';
+const rentalFrom = rentalNote.match(/1日([\d,]+)円/)?.[1];
+const rentalText = rentalFrom ? `ポケットWi-Fiレンタル（1日${rentalFrom}円から・送料別）` : 'ポケットWi-Fiレンタル';
 ---
-<Base title={`${p.name}${m.name}の光回線・Wi-Fi【2026年11月確認】提供エリアと選べる光回線`} description={`${p.name}${m.name}でネット回線を探す方へ。${localCov ? `光回線を使える世帯は推計${localCov}%（総務省・2025年3月末）。` : ''}${ntt.name}を原則とする確認先、光回線・ホームルーターの公式エリア案内、戸建てと集合住宅の確認手順を掲載。市区町村名だけでは提供可否は確定しません。`} pr={true} noindex={!indexedCodes.has(m.code)} jsonLd={[breadcrumbLd(SITE.url, crumbs), faqLd(faqs)]}>
+<Base title={`${m.name}の光回線・ポケットWi-Fiレンタル｜工事なしの選び方も【${p.name}・2026年11月確認】`} description={`${m.name}のネットは3通り。長く住むなら光回線${localCov ? `（使える世帯は推計${localCov}%・総務省）` : ''}、工事ができないならホームルーター、工事待ちや数日〜1か月なら${rentalText}。${ntt.name}の確認先つき。料金・条件は2026年11月に公式で確認。`} pr={true} noindex={!indexedCodes.has(m.code)} jsonLd={[breadcrumbLd(SITE.url, crumbs), faqLd(faqs)]}>
   <div class="municipality-area-page site-container">
     <Breadcrumbs items={crumbs.map((c, i) => i === crumbs.length - 1 ? { name: c.name } : c)} />
     <header class="municipality-area-header">
