@@ -29,10 +29,12 @@ const articleLd = {
   author: { '@type': 'Organization', name: SITE.operator, url: `${SITE.url}/about/` },
   publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
 };
+import MangaTop from '../../components/MangaTop.astro';
 ---
 <Base title={title} description={description} jsonLd={[breadcrumbLd(SITE.url, crumbs), articleLd, faqLd(faqs)]}>
   <div class="site-container houjin-page">
     <Breadcrumbs items={crumbs.map((c, i) => (i === crumbs.length - 1 ? { name: c.name } : c))} />
+    <MangaTop id="mise-net" />
     <h1>鹿児島の会社・お店のネット回線<span>法人向け光回線の選び方</span></h1>
 
     <div class="answer-box">

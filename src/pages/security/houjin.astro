@@ -29,10 +29,12 @@ const articleLd = {
   author: { '@type': 'Organization', name: SITE.operator, url: `${SITE.url}/about/` },
   publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
 };
+import MangaTop from '../../components/MangaTop.astro';
 ---
 <Base title={title} description={description} jsonLd={[breadcrumbLd(SITE.url, crumbs), articleLd, faqLd(faqs)]}>
   <div class="site-container sec-page">
     <Breadcrumbs items={crumbs.map((c, i) => (i === crumbs.length - 1 ? { name: c.name } : c))} />
+    <MangaTop id="ransom" />
     <h1>小さな会社・お店のセキュリティ対策<span>まず取り組む6つから、順番に</span></h1>
 
     <div class="answer-box">

@@ -26,13 +26,14 @@ const articleLd = {
   author: { '@type': 'Organization', name: SITE.operator, url: `${SITE.url}/about/` },
   publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
 };
+import MangaTop from '../../components/MangaTop.astro';
 ---
 <Base title={title} description={description} pr={false} jsonLd={[breadcrumbLd(SITE.url, crumbs), articleLd, faqLd(faqs)]}>
   <div class="site-container sec-page">
     <Breadcrumbs items={crumbs.map((c, i) => (i === crumbs.length - 1 ? { name: c.name } : c))} />
     <h1>偽SMS・フィッシング詐欺の見分け方<span>開く前に見る5つと、もしものときの連絡先</span></h1>
 
-    <MangaShelf ids={["sagi"]} heading="" compact />
+    <MangaTop id="sagi" />
     <div class="answer-box">
       <p class="answer-label">先に結論</p>
       <ul>

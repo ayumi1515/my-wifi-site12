@@ -47,6 +47,7 @@ const adNotice = category === 'used' ? '在庫・状態・付属品・保証の�
 <Base title={title} description={description} jsonLd={[breadcrumbLd(SITE.url, crumbs)]}>
   <div class="service-hub site-container" data-service-hub>
     <Breadcrumbs items={[crumbs[0], { name: eyebrow }]} />
+    <slot name="top" />
     <header class="hub-header">
       <p class="hub-eyebrow">{eyebrow}</p>
       <h1>{heading}</h1>

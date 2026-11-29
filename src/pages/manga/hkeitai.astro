@@ -2,7 +2,8 @@
 // 会社向け漫画LP：社員のスマホを会社名義に（法人携帯）→ /houjin/#keitai と法人携帯の窓口
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import MangaLp, { type MangaChapter } from '../../components/MangaLp.astro';
+import MangaLp from '../../components/MangaLp.astro';
+import { chapters, worries, points } from '../../data/manga-lp/hkeitai';
 import OfferCard from '../../components/OfferCard.astro';
 import { breadcrumbLd } from '../../lib/data';
 import { SITE } from '../../site.config.mjs';
@@ -11,32 +12,9 @@ const path = '/manga/hkeitai/';
 const title = '社員のスマホ、会社名義にしていますか？｜法人携帯の見直しを漫画で';
 const description = '社員が自分のスマホで仕事の電話、毎月の経費精算、辞めたときの顧客の連絡先…。小さな会社が法人携帯にまとめるときの考え方と、見積りの比べ方を縦読み漫画で3分。';
 const crumbs = [{ name: '総合トップ', href: '/' }, { name: '会社・お店の通信費と事務機器', href: '/houjin/' }, { name: '漫画で見る法人携帯', href: '/manga/hkeitai/' }];
-const chapters: MangaChapter[] = [
-  { id: 'ch1', title: '個人のスマホで仕事、困っていない？', panels: [
-    { img: 'p1', alt: '現場で自分のスマホで電話する若手社員のけんた。', lines: [{ who: 'けんた', text: 'はい、明日の工事の時間ですね！（また自分のスマホで受けちゃった…）' }] },
-    { img: 'p2', alt: 'レシートと明細の山を前にため息をつく経理のみゆきさん。', lines: [{ who: 'みゆき', text: '社員みんなの電話代の精算、毎月これだけで半日かかるんですよ…' }] },
-    { img: 'p3', alt: '会社を辞めるけんたと、心配そうな社長。', lines: [{ who: 'けんた', text: '今までお世話になりました！' }, { who: '社長', text: 'お客さんの連絡先、全部けんたのスマホに入ってたんだよな…', side: 'right' }] },
-  ] },
-  { id: 'ch2', title: '会社名義でまとめると', panels: [
-    { img: 'p4', alt: '会社の建物から、同じ形のスマホ数台に線がつながる図。', narration: '法人携帯（会社名義のスマホ）にまとめると、請求が1つになり、精算の手間が減ります。社員が辞めても、電話番号と連絡先を会社に残しやすくなります。' },
-    { img: 'p5', alt: 'PCで見積りを頼む入力をするみゆきさん。', lines: [{ who: 'みゆき', text: '台数と、電話が多いかどうかを伝えて、まとめて見積りを頼んでみます。' }], note: '一括見積りのサービスは、会社・個人事業主向けです。対応できる地域は、申込み後の案内で確かめます。' },
-    { img: 'p6', alt: '見積書を並べて比べる社長とみゆきさん。', lines: [{ who: '社長', text: '月額だけじゃなくて、端末代と、契約の期間も見るんだな。' }, { who: 'みゆき', text: '今のスマホをそのまま使えるかも、聞いておきます。', side: 'right' }] },
-  ] },
-  { id: 'ch3', title: '配る前に、ここを決める', panels: [
-    { img: 'p7', alt: '箱から新しいスマホを取り出して配る場面。', narration: '仕事で使うアプリや、なくしたときの連絡のしかたなど、使い方のルールを先に決めておくと安心です。' },
-    { img: 'p8', alt: '会社のスマホで現場から電話するけんたと、うなずく社長。', lines: [{ who: '社長', text: 'まずは、何台いるか数えるところから始めよう。' }] },
-  ] },
-];
-const worries = [
-  { text: '社員の電話代の精算が、毎月たいへん', chapter: 'ch1', face: 'p2', facePos: '50% 35%' },
-  { text: '辞めた社員のスマホに、顧客の連絡先が', chapter: 'ch1', face: 'p3', facePos: '50% 35%' },
-  { text: '法人携帯って、何をどう比べる？', chapter: 'ch2', face: 'p6', facePos: '50% 35%' },
-];
-const points = [
-  { title: '台数と使い方を書き出す', body: '何台いるか、電話が多い人はだれか、データをどれくらい使うかをまとめます。' },
-  { title: '見積りは2〜3社でそろえる', body: '月額・端末代・契約期間・途中でやめたときの費用を、同じ条件で比べます。' },
-  { title: '使い方のルールを決める', body: '仕事のアプリ、なくしたときの連絡、辞めるときの返し方を先に決めます。' },
-];
+
+
+
 const articleLd = { '@context': 'https://schema.org', '@type': 'Article', headline: '社員のスマホを会社名義にまとめる（漫画）', description, inLanguage: 'ja', mainEntityOfPage: `${SITE.url}${path}`, datePublished: '2026-11-27', dateModified: '2026-11-27', author: { '@type': 'Organization', name: SITE.operator, url: `${SITE.url}/about/` }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' } };
 ---
 <Base title={title} description={description} jsonLd={[breadcrumbLd(SITE.url, crumbs), articleLd]}>

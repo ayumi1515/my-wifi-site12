@@ -47,10 +47,12 @@ const routes = [
   { href: '/security/houjin/', label: 'セキュリティ対策', body: 'まず取り組む6か条・ランサムウェア' },
   { href: '/houjin/card/', label: '法人カード・ETCカード', body: '年会費・会計ソフト連携・クレジット機能のないETC' },
 ];
+import MangaTop from '../../components/MangaTop.astro';
 ---
 <Base title={title} description={description} jsonLd={[breadcrumbLd(SITE.url, crumbs), articleLd, faqLd(faqs)]}>
   <div class="site-container biz-page">
     <Breadcrumbs items={crumbs.map((c, i) => (i === crumbs.length - 1 ? { name: c.name } : c))} />
+    <MangaTop id="houjin" />
     <h1>会社・お店の通信費と事務機器を見直す<span>法人携帯・電話・コピー機・ネット回線を1ページで</span></h1>
 
     <div class="answer-box">

@@ -40,12 +40,13 @@ const articleLd = {
   author: { '@type': 'Organization', name: SITE.operator, url: `${SITE.url}/about/` },
   publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
 };
+import MangaTop from '../../components/MangaTop.astro';
 ---
 <Base title={title} description={description} jsonLd={[breadcrumbLd(SITE.url, crumbs), articleLd, faqLd(faqs)]}>
   <div class="site-container card-page">
     <Breadcrumbs items={crumbs.map((c, i) => (i === crumbs.length - 1 ? { name: c.name } : c))} />
     <h1>クレジットカードの選び方<span>スマホ代でおトクなカードと、年会費無料のカード</span></h1>
-    <MangaShelf ids={["card"]} heading="" compact />
+    <MangaTop id="card" />
 
     <div class="answer-box">
       <p class="answer-label">目的別に、まず見るカード</p>

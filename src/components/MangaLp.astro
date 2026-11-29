@@ -25,8 +25,10 @@ interface Props {
   fictionAtEnd?: boolean;
   /** このコマ（img名）の後に「先に結論」（まとめの3つの見出し）を出す。既定 'p3'。出さないときは '' */
   earlyAfter?: string;
+  /** 比較ページの上に入れるとき：題名を h2 にし、画面の下の固定ボタンを出さない */
+  embedded?: boolean;
 }
-const { base, kicker, title, lead, heroAlt, worries, chapters, points, cta, sticky, speakers, pointsTitle = 'まとめ：見直しの3つのポイント', quick, fictionAtEnd = true, earlyAfter = 'p3', fictionNote = 'この漫画はフィクションです。登場人物は実在しません。料金や割引は会社・プラン・条件で変わります。' } = Astro.props;
+const { base, kicker, title, lead, heroAlt, worries, chapters, points, cta, sticky, speakers, pointsTitle = 'まとめ：見直しの3つのポイント', quick, fictionAtEnd = true, earlyAfter = 'p3', embedded = false, fictionNote = 'この漫画はフィクションです。登場人物は実在しません。料金や割引は会社・プラン・条件で変わります。' } = Astro.props;
 // コマの後に差し込む中身（ページ側の名前つき slot）を先に作っておく
 // 逃げ道の帯は、ページ側で決めていなければ「まとめへ」と、いちばん大きいボタンの行き先にする
 const quickBar = quick ?? { lead: '時間をかけずに、結論だけ見たい方へ', links: [{ href: '#mlp-points', label: 'まとめ（3つのポイント）へ ↓' }, { href: cta.href, label: `${cta.label}${cta.href.startsWith('#') ? '' : ' →'}` }] };
@@ -39,7 +41,7 @@ for (const n of insertNames) if (Astro.slots.has(n)) inserts[n] = await Astro.sl
     <img src={`${base}/hero.webp`} alt={heroAlt} width="1200" height="800" fetchpriority="high" />
     <div class="mlp-hero-copy">
       <p class="mlp-kicker">{kicker}</p>
-      <h1>{title}</h1>
+      {embedded ? <h2 class="mlp-title">{title}</h2> : <h1>{title}</h1>}
       <p>{lead}</p>
       <a class="mlp-cta" href={cta.href}>{cta.label}<span>{cta.sub}</span></a>
     </div>
@@ -99,7 +101,7 @@ for (const n of insertNames) if (Astro.slots.has(n)) inserts[n] = await Astro.sl
     {fictionAtEnd && <p class="mlp-fiction">{fictionNote}</p>}
   </section>
 
-  <div class="mlp-sticky"><a href={sticky.href}>{sticky.label}</a></div>
+  {!embedded && <div class="mlp-sticky"><a href={sticky.href}>{sticky.label}</a></div>}
 </div>
 
 <script>
@@ -122,6 +124,7 @@ for (const n of insertNames) if (Astro.slots.has(n)) inserts[n] = await Astro.sl
   .mlp-hero img { display: block; width: 100%; height: auto; }
   .mlp-hero-copy { padding: 18px 18px 22px; }
   .mlp-kicker { display: inline-block; font-size: 13px; font-weight: 800; color: #fff; background: #b45b36; border-radius: 999px; padding: 2px 12px; }
+  .mlp-hero .mlp-title { margin-top: 10px; font-size: clamp(24px, 5vw, 32px); font-weight: 800; line-height: 1.45; color: #173d2b; }
   .mlp-hero h1 { margin-top: 10px; font-size: clamp(25px, 5.4vw, 34px); font-weight: 800; line-height: 1.45; color: #173d2b; }
   .mlp-hero-copy > p:last-of-type { margin-top: 10px; font-size: 15px; line-height: 1.9; color: #4f6a5a; }
   .mlp-cta { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60px; margin-top: 16px; padding: 12px 16px; border-radius: 12px; background: #b45b36; color: #fff; font-size: 18px; font-weight: 800; text-align: center; box-shadow: 0 4px 0 #8c4426; }

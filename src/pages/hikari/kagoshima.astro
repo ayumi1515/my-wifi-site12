@@ -33,12 +33,13 @@ const munis = coverage.municipalities;
 const highTowns = munis.filter((mu) => mu.coverage >= 99).map((mu) => mu.name);
 const lowTowns = munis.filter((mu) => mu.coverage < 85).map((mu) => mu.name);
 const [cy, cm] = coverage.asOf.split('-').map(Number);
+import MangaTop from '../../components/MangaTop.astro';
 ---
 <Base title={title} description={description} jsonLd={[breadcrumbLd(SITE.url, crumbs), articleLd, faqLd(faqs)]}>
   <header class="site-container kagoshima-hero">
     <Breadcrumbs items={crumbs.map((c, i) => (i === crumbs.length - 1 ? { name: c.name } : c))} />
     <h1>鹿児島県の光回線おすすめ比較<span>【{y}年{m}月】</span></h1>
-    <MangaShelf ids={["kagoshima"]} heading="" compact />
+    <MangaTop id="kagoshima" />
     <div class="answer-box">
       <p class="answer-label">先に結論</p>
       <ul>

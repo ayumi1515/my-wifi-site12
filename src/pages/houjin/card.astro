@@ -38,13 +38,14 @@ const articleLd = {
   publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
 };
 const rows: [string, keyof (typeof cards)[number]][] = [['申し込める人', 'who'], ['年会費', 'fee'], ['追加カード', 'extra'], ['ETCカード', 'etc'], ['基本のポイント', 'point'], ['利用できる枠', 'limit'], ['会計ソフトとの連携', 'soft'], ['発行までの目安', 'speed']];
+import MangaTop from '../../components/MangaTop.astro';
 ---
 <Base title={title} description={description} jsonLd={[breadcrumbLd(SITE.url, crumbs), articleLd, faqLd(faqs)]}>
   <div class="site-container card-page">
     <Breadcrumbs items={crumbs.map((c, i) => (i === crumbs.length - 1 ? { name: c.name } : c))} />
     <h1>法人カード・ビジネスカードの選び方<span>会社・個人事業主のカードを、目的別に</span></h1>
 
-    <MangaShelf ids={["hcard"]} heading="" compact />
+    <MangaTop id="hcard" />
     <div class="answer-box">
       <p class="answer-label">目的別に、まず見るカード</p>
       <ul>

@@ -1,0 +1,45 @@
+---
+// 比較ページの上に入れる縦読み漫画（中身は src/data/manga-lp/ の各ファイル。漫画のページ /manga/◯◯/ と同じもの）
+// ボタンは、すぐ下の比較（#compare-start）へ飛ぶ。題名は h2（ページの h1 と重ねない）。画面の下の固定ボタンは出さない。
+import MangaLp from './MangaLp.astro';
+import * as card from '../data/manga-lp/card';
+import * as sim from '../data/manga-lp/sim';
+import * as sagi from '../data/manga-lp/sagi';
+import * as ransom from '../data/manga-lp/ransom';
+import * as houjin from '../data/manga-lp/houjin';
+import * as hcard from '../data/manga-lp/hcard';
+import * as miseNet from '../data/manga-lp/mise-net';
+import * as setwari from '../data/manga-lp/setwari';
+import * as kagoshima from '../data/manga-lp/kagoshima';
+import * as hkeitai from '../data/manga-lp/hkeitai';
+import * as copy from '../data/manga-lp/copy';
+const all = { card, sim, sagi, ransom, houjin, hcard, 'mise-net': miseNet, setwari, kagoshima, hkeitai, copy } as const;
+interface Props { id: keyof typeof all; compareLabel?: string; compareSub?: string }
+const { id, compareLabel = '料金と条件の比較を見る ↓', compareSub = '漫画のあと、公式で確かめた料金と条件をそろえて比べます' } = Astro.props;
+const d = all[id];
+const m = d.meta as { base: string; kicker: string; title: string; lead: string; heroAlt: string; pointsTitle?: string; fictionNote?: string };
+---
+<div class="manga-top">
+  <MangaLp
+    base={m.base}
+    kicker={m.kicker}
+    title={m.title}
+    lead={m.lead}
+    heroAlt={m.heroAlt}
+    worries={d.worries}
+    chapters={d.chapters}
+    points={d.points}
+    speakers={d.speakers}
+    cta={{ href: '#compare-start', label: compareLabel, sub: compareSub }}
+    sticky={{ href: '#compare-start', label: compareLabel }}
+    {...(m.pointsTitle ? { pointsTitle: m.pointsTitle } : {})}
+    {...(m.fictionNote ? { fictionNote: m.fictionNote } : {})}
+    embedded
+  />
+</div>
+<div id="compare-start" class="manga-top-end"><span>ここから、料金と条件の比較</span></div>
+<style>
+  .manga-top { margin-top: 6px; }
+  .manga-top-end { margin: 34px auto 6px; max-width: 720px; display: flex; align-items: center; gap: 12px; scroll-margin-top: 16px; font-size: 14px; font-weight: 800; color: #175d50; }
+  .manga-top-end::before, .manga-top-end::after { content: ''; flex: 1; height: 2px; background: #c9dccf; }
+</style>

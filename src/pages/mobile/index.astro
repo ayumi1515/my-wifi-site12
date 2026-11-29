@@ -16,5 +16,8 @@ const related = [
   { href: '/used-smartphones/', title: '中古スマホの選び方', body: '本体を買い替えるなら、回線への対応・バッテリー・保証を確認します。' },
   { href: '/security/', title: '端末のセキュリティ', body: 'OSの更新と基本設定に加え、必要な保護機能と契約条件を比べます。' },
 ];
+import MangaTop from '../../components/MangaTop.astro';
 ---
-<RelatedServiceHub category="mobile" path="/mobile/" title="モバイル回線・格安SIMを比較｜X-mobile・UQ mobileなどの料金と条件" description="X-mobile・UQ mobileなどのモバイル回線を公式情報で比較。データ量・通常料金・回線・相談窓口の違いを確認し、自宅のWi-Fiとの使い分けから選びます。" eyebrow="モバイル回線・格安SIM" heading="外出中の通信と毎月の支払いを、使い方から比べる。" lead="X-mobile・UQ mobileなどの候補を、通信量・基本料・通話やサポートの条件で比べます。まず自分が毎月使うデータ量と、今の端末で使えるかを確かめましょう。" services={mobileServices} intro={intro} explainTitle="モバイル回線を選ぶ前に、3つを確認" explain={explain} filters={[{id:'small-data',label:'少ない通信量'},{id:'large-data',label:'大容量を比較'},{id:'shop-support',label:'店舗で相談'},{id:'flexible-data',label:'都度データ購入'}]} related={related} />
+<RelatedServiceHub category="mobile" path="/mobile/" title="モバイル回線・格安SIMを比較｜X-mobile・UQ mobileなどの料金と条件" description="X-mobile・UQ mobileなどのモバイル回線を公式情報で比較。データ量・通常料金・回線・相談窓口の違いを確認し、自宅のWi-Fiとの使い分けから選びます。" eyebrow="モバイル回線・格安SIM" heading="外出中の通信と毎月の支払いを、使い方から比べる。" lead="X-mobile・UQ mobileなどの候補を、通信量・基本料・通話やサポートの条件で比べます。まず自分が毎月使うデータ量と、今の端末で使えるかを確かめましょう。" services={mobileServices} intro={intro} explainTitle="モバイル回線を選ぶ前に、3つを確認" explain={explain} filters={[{id:'small-data',label:'少ない通信量'},{id:'large-data',label:'大容量を比較'},{id:'shop-support',label:'店舗で相談'},{id:'flexible-data',label:'都度データ購入'}]} related={related}>
+  <MangaTop slot="top" id="sim" compareLabel="スマホ・格安SIMの比較を見る ↓" />
+</RelatedServiceHub>

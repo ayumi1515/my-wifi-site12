@@ -26,8 +26,10 @@ const related = [
   { href: '/mobile/', title: 'モバイル回線・格安SIM', body: '利用する回線・データ量・料金の条件を、自分の使い方で選びます。' },
   { href: '/used-smartphones/', title: '中古スマホを買う前に', body: 'OSの更新対象・バッテリー・保証を確認して、使い続けられる端末を選びます。' },
 ];
+import MangaTop from '../../components/MangaTop.astro';
 ---
 <RelatedServiceHub category="security" path="/security/" title="スマホのセキュリティ費用を比較【2026年11月確認】年額・月あたり・台数と更新料金" description="スマホ・パソコンのセキュリティソフトの費用を、ESET・ノートン・ウイルスバスターで比較。年額と月あたり、台数、2年目以降の更新料金、iPhoneで使える機能の違いと、OSの標準機能で始めやすい場合・有料ソフトを考える場合をまとめました。" eyebrow="セキュリティソフト" heading="スマホのセキュリティ、費用はいくら？年額・台数・更新料金で比べる" lead="セキュリティソフトの費用は、年額だけでなく「何台まで守れるか」「2年目からいくらか」で変わります。まず下の表で3製品の費用をそろえて比べ、OSの標準機能で足りるかどうかも確かめましょう。" services={securityServices} intro={intro} explainTitle="セキュリティソフトの確認ポイント" explain={explain} related={related}>
+  <MangaTop slot="top" id="sagi" compareLabel="セキュリティソフトの比較を見る ↓" />
   <section slot="summary" class="cost-summary" aria-labelledby="cost-summary-title">
     <h2 id="cost-summary-title">3製品の費用をそろえて比べる（税込・1年版）</h2>
     <p class="cost-hint">← 表は横にスクロールできます →</p>

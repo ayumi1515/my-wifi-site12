@@ -11,6 +11,7 @@ const title = '全国の光回線・Wi-Fi比較｜都道府県と家族の使い
 const description = '全国47都道府県・市区町村から、光回線とホームルーターの公式エリア確認先へ。地域、家族のキャリア・回線数・使う年数から組合せを診断できます。鹿児島県は5社の料金まで詳しく比較しています。';
 // 市区町村の一覧（約1,900件）は /data/regions.json から必要なときだけ読み込む（ページを軽くするため）
 const regionChoices = prefectures.map(p=>({code:p.code,name:p.name,nttRegion:p.nttRegion,path:getPrefecturePath(p)}));
+import MangaTop from '../../components/MangaTop.astro';
 ---
 <Base title={title} description={description} jsonLd={[breadcrumbLd(SITE.url, [{name:'総合トップ',href:'/'},{name:'通信・ネット',href:'/hikari/'}])]}>
   <div class="comparison-page">
@@ -20,6 +21,7 @@ const regionChoices = prefectures.map(p=>({code:p.code,name:p.name,nttRegion:p.n
       <p class="updated">提供可否は、住所・建物・希望プランごとに確認してください。／ <a href="/about/">編集方針</a></p>
     </header>
     <div class="site-container"><MangaShelf ids={["kojin","wifi-rental","sim"]} heading="まず漫画で、選び方をつかむ" compact /></div>
+    <div class="site-container"><MangaTop id="setwari" /></div>
 
     <div class="site-container"><ConnectivityManga story="national" context="都道府県を選び、住所ごとの提供確認と家族の通信費の診断へ進みます。地域名だけで使える回線を確定しません。" comparisonHref="#regional-choice" diagnosisHref="/shindan/#setwari" /></div>
 
