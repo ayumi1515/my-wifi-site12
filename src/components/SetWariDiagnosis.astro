@@ -73,8 +73,14 @@ const prefName = (c: string) => prefectures.find((p) => p.code === c)?.name ?? c
     <details class="sw-cardwrap" data-sw-cardwrap hidden><summary data-sw-cardsum>スマホ代の払い方でもおトクに</summary><div class="sw-cardbox" data-sw-cardbox></div></details>
     <p class="sw-note" data-sw-note></p>
     <div class="sw-bridge" data-sw-bridge>
-      <p>今の支払いと、乗りかえた後の差を知りたいときは</p>
-      <a href="#diagnosis-form" class="sw-detail" data-sw-detail>今のネット代とスマホ代を入れて、差額を計算する ↓</a>
+      <p class="sw-quick-title">今の支払いとの差を、2つ入れるだけで計算</p>
+      <div class="sw-quick">
+        <label>今の家のネット代<span>（月額・税込）</span><span class="sw-quick-in"><input type="number" inputmode="numeric" min="0" max="30000" step="10" placeholder="例 5000" data-sw-now-net />円</span></label>
+        <label>今のスマホ代から引かれているセット割<span>（家族の合計・なければ0）</span><span class="sw-quick-in"><input type="number" inputmode="numeric" min="0" max="20000" step="10" placeholder="例 0" data-sw-now-set />円</span></label>
+      </div>
+      <p class="sw-quick-out" data-sw-quick-out aria-live="polite">2つを入れると、ここに差が出ます。</p>
+      <p class="sw-quick-note">スマホの料金プランは今と同じで、新しいセット割は最大額で受けられる前提の目安です。工事費・今の契約の解約金・機械の残りの支払い・特典は入っていません。</p>
+      <a href="#diagnosis-form" class="sw-detail" data-sw-detail>1台ごとの料金や2年分まで、くわしく計算する ↓</a>
     </div>
     <div class="sw-more"><button type="button" class="sw-again" data-sw-again>はじめからやり直す</button></div>
   </div>
@@ -119,6 +125,27 @@ const prefName = (c: string) => prefectures.find((p) => p.code === c)?.name ?? c
     const num = (tag: string, text: string, cls = '') => { const n = el(tag, '', cls); text.split(/([\d,]+)/).forEach((part, i) => { if (part) n.append(i % 2 ? el('span', part, 'sw-num') : document.createTextNode(part)); }); return n; };
     const hasSet = (id: string) => Object.keys((brands[id] ?? brands.other)?.homes ?? {}).length > 0;
     const brandName = () => (brands[answers.carrier] ?? brands.other)?.name ?? '';
+
+    // 2つ入れるだけの差額：（今のネット代 − 今のセット割）−（第1候補の実質の月額）
+    let quickBest: { net: number; name: string } | null = null;
+    const nowNet = root.querySelector<HTMLInputElement>('[data-sw-now-net]')!;
+    const nowSet = root.querySelector<HTMLInputElement>('[data-sw-now-set]')!;
+    const quickOut = root.querySelector<HTMLElement>('[data-sw-quick-out]')!;
+    const updateQuick = () => {
+      const a = Number(nowNet.value), c = nowSet.value === '' ? 0 : Number(nowSet.value);
+      if (!quickBest || nowNet.value === '' || !Number.isFinite(a) || !Number.isFinite(c) || a < 0 || c < 0) { quickOut.textContent = '2つを入れると、ここに差が出ます。'; quickOut.className = 'sw-quick-out'; return; }
+      const after = Math.max(quickBest.net, 0);
+      const diff = Math.round(a - c - after);
+      const f = (v: number) => Math.abs(v).toLocaleString('ja-JP');
+      quickOut.replaceChildren();
+      quickOut.append(el('span', `今 ${f(a)}円 − 今のセット割 ${f(c)}円 ＝ ${f(a - c)}円 ／ ${quickBest.name}の実質 ${f(after)}円`, 'sw-quick-math'));
+      if (diff > 0) { quickOut.append(el('strong', `毎月 約${f(diff)}円 安くなる目安（1年で約${f(diff * 12)}円）`)); quickOut.className = 'sw-quick-out is-down'; }
+      else if (diff < 0) { quickOut.append(el('strong', `毎月 約${f(diff)}円 高くなる目安。今のままのほうが安いかもしれません`)); quickOut.className = 'sw-quick-out is-up'; }
+      else { quickOut.append(el('strong', 'ほぼ同じです')); quickOut.className = 'sw-quick-out'; }
+      track('shindan_quick_calc');
+    };
+    nowNet.addEventListener('input', updateQuick);
+    nowSet.addEventListener('input', updateQuick);
 
     const show = (i: number) => {
       current = i;
@@ -225,13 +252,15 @@ const prefName = (c: string) => prefectures.find((p) => p.code === c)?.name ?? c
       cards.replaceChildren();
       if (rows.length) {
         const best = rows[0];
+        quickBest = { net: best.net, name: best.h.name };
+        updateQuick();
         const set = best.d && best.save > 0;
         big.append(el('p', set ? 'あなたの条件で、実質の負担がいちばん軽い候補' : 'あなたの条件で、月額がいちばん安い候補', 'sw-big-lead'));
         big.append(el('p', best.h.name, 'sw-big-name'));
         big.append(num('p', `家のネット 実質 ${best.net > 0 ? best.net.toLocaleString('ja-JP') : 0}円／月 目安`, 'sw-big-save'));
         if (set) {
           big.append(el('p', `通常の月額 ${yen(best.monthly)}${best.option ? ` ＋ セット割に必要なオプション ${yen(best.option)}` : ''} − スマホのセット割 最大${yen(best.save)}／月（1台あたり最大${yen(best.d!.max)} × ${n === 5 ? '5台' : n + '台'}${best.familyLost ? `。家族割をやめた分 ${yen(best.familyLost)} を引いた差` : ''}）`, 'sw-big-math'));
-          big.append(el('p', '※今の支払いとの差ではなく、対象のスマホの料金プランで割引されたときの実質の目安です。今の支払いとの差は、下のボタンで計算できます。', 'sw-big-sub'));
+          big.append(el('p', '※今の支払いとの差ではなく、対象のスマホの料金プランで割引されたときの実質の目安です。今の支払いとの差は、下で2つ入れると計算できます。', 'sw-big-sub'));
         } else {
           big.append(el('p', answers.carrier === 'other' || !hasSet(answers.carrier) ? `この比較の回線には、${brand.name}のセット割の対象がありません。月額の安い順に並べています。` : 'セット割の対象の回線は、この条件では使えませんでした。月額の安い順に並べています。', 'sw-big-sub'));
         }
@@ -257,6 +286,7 @@ const prefName = (c: string) => prefectures.find((p) => p.code === c)?.name ?? c
           others.open = false; others.hidden = false;
         }
       } else {
+        quickBest = null; updateQuick();
         big.append(el('p', 'この条件で比べられる回線が見つかりませんでした。条件を変えるか、地域のエリア確認ページを見てください。', 'sw-big-lead'));
       }
       // スマホ代をこのカードで払うとおトク（公式で確認した内容）。たたんでおく
@@ -411,9 +441,22 @@ const prefName = (c: string) => prefectures.find((p) => p.code === c)?.name ?? c
   .sw-cardwrap .sw-cardbox { margin: 0 12px 12px; }
   .sw-bridge { margin-top: 18px; padding: 16px; border-radius: 12px; background: #fff3e8; border: 1.5px solid #f0c9a8; }
   .sw-bridge p { font-size: 14px; font-weight: 700; color: #6b3a22; }
-  .sw-bridge .sw-detail { margin-top: 8px; width: 100%; justify-content: center; background: #b45b36; text-align: center; line-height: 1.5; }
+  .sw-bridge .sw-quick-title { font-size: 16px; font-weight: 800; color: #6b3a22; }
+  .sw-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .sw-quick label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 800; color: #3f2a1c; }
+  .sw-quick label > span:not(.sw-quick-in) { font-size: 12px; font-weight: 600; color: #7a5a44; }
+  .sw-quick-in { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; color: #3f2a1c; }
+  .sw-quick input { width: 100%; min-height: 48px; padding: 8px 12px; border: 1.5px solid #d9b394; border-radius: 8px; background: #fff; font-size: 18px; font-weight: 700; color: #173d2b; }
+  .sw-quick input:focus { outline: 3px solid #f0c9a8; border-color: #b45b36; }
+  .sw-bridge .sw-quick-out { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #fff; font-size: 13.5px; font-weight: 600; color: #6b5444; line-height: 1.7; }
+  .sw-quick-out strong { display: block; margin-top: 2px; font-size: 18px; font-weight: 800; color: #173d2b; }
+  .sw-quick-out.is-down strong { color: #175d50; }
+  .sw-quick-out.is-up strong { color: #9b482b; }
+  .sw-quick-math { display: block; font-size: 12.5px; color: #6b5444; }
+  .sw-bridge .sw-quick-note { margin-top: 6px; font-size: 12px; font-weight: 500; line-height: 1.7; color: #7a5a44; }
+  .sw-bridge .sw-detail { margin-top: 10px; width: 100%; justify-content: center; background: #b45b36; text-align: center; line-height: 1.5; }
   .sw-bridge .sw-detail:hover { background: #9b482b; }
   .sw-rental-cards { display: grid; gap: 14px; grid-column: 1 / -1; }
   .sw-rental-link { display: inline-block; margin-top: 10px; font-size: 15px; font-weight: 800; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-  @media (max-width: 700px) { .setwari { padding: 16px; } .sw-cards { grid-template-columns: 1fr; } .sw-grid { grid-template-columns: 1fr 1fr; } .sw-options button { font-size: 16px; } .sw-regions { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 700px) { .sw-quick { grid-template-columns: 1fr; } .setwari { padding: 16px; } .sw-cards { grid-template-columns: 1fr; } .sw-grid { grid-template-columns: 1fr 1fr; } .sw-options button { font-size: 16px; } .sw-regions { grid-template-columns: 1fr 1fr; } }
 </style>
