@@ -1,4 +1,5 @@
 ---
+import { areaTiers, resolveList } from '../../../../lib/products';
 import Base from '../../../../layouts/Base.astro';
 import ConnectivityManga from '../../../../components/ConnectivityManga.astro';
 import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
@@ -32,6 +33,8 @@ const lines = (regional.prefectures as Record<string, { name: string; url: strin
 const regionalChecked = regional.checkedAt.replace(/-/g, '/');
 const hasBbiq = lines.some((l) => l.name === 'BBIQ');
 const hasCommufa = lines.some((l) => l.name === 'コミュファ光');
+// 3段目（短期レンタル）は、掲載できる案件があるときだけ出る
+const hasShortTerm = resolveList(areaTiers.shortTerm.items as string[]).length > 0;
 const faqs = [
   ...(localCov ? [{ q: `${m.name}で光回線は使えますか？`, a: `総務省の推計では、${m.name}で光回線（光ファイバー）を使える世帯は約${localCov}%です（2025年3月末時点）。実際に使えるかは住所と建物の設備で決まるため、申し込む前に公式のエリア検索で確かめてください。` }] : []),
   { q: `${m.name}の光回線は、NTT東日本と西日本のどちらで確かめますか？`, a: `原則は${ntt.name}の提供エリア検索で確かめます。県境などの一部の地域は区分が異なるため、最後は使う住所で確認してください。` },
@@ -52,6 +55,12 @@ const crumbs = [{ name: '総合トップ', href: '/' }, { name: '全国の提供
         <a class="official-jump diagnosis-jump" href={`/shindan/?prefecture=${p.code}&municipality=${m.code}`}>{m.name}で回線・スマホを診断する</a>
       </div>
     </header>
+    <nav class="tier-jump" aria-label="使い方で選ぶ">
+      <a href="#tier-fixed"><b>光回線</b><span>2年以上住む</span></a>
+      <a href="#tier-router"><b>工事なし</b><span>すぐ使う</span></a>
+      {hasShortTerm && <a href="#tier-rental"><b>短期レンタル</b><span>数日〜1か月</span></a>}
+    </nav>
+    <AreaProductTiers prefCode={p.code} prefName={p.name} placeName={m.name} />
     <ConnectivityManga story="area" context={`${p.name} ${m.name}`} comparisonHref="#official-area-check" diagnosisHref={`/shindan/?prefecture=${p.code}&municipality=${m.code}#setwari`} />
     <section class="municipality-facts" aria-labelledby="municipality-facts-title">
       <h2 id="municipality-facts-title">確認する地域</h2>
@@ -62,7 +71,6 @@ const crumbs = [{ name: '総合トップ', href: '/' }, { name: '全国の提供
       {parentCity && <p>この行政区は{parentCity.name}内です。<a href={getMunicipalityPrimaryPath(p, parentCity)}>{parentCity.name}全体の確認ページを見る</a></p>}
     </section>
     <MunicipalityLocalFacts p={p} m={m} />
-    <AreaProductTiers prefCode={p.code} prefName={p.name} placeName={m.name} />
     {p.code === '46' && <MangaShelf ids={['kagoshima']} heading="漫画で読む：鹿児島で光回線を選ぶ" compact />}
     {existingDetail && <aside class="existing-area-detail"><h2>{m.name}の詳しい地域情報もあります</h2><p>この地域の既存ページでは、公式の提供エリア情報と回線の選び方をまとめています。</p><a href={existingDetail}>{m.name}の地域情報・選び方を見る</a></aside>}
     {wards.length > 0 && <section class="city-wards" aria-labelledby="city-wards-title"><h2 id="city-wards-title">{m.name}の行政区から選ぶ</h2><ul>{wards.map((ward) => <li><a href={getMunicipalityPath(p, ward)}>{ward.name}</a></li>)}</ul></section>}
@@ -97,6 +105,7 @@ const crumbs = [{ name: '総合トップ', href: '/' }, { name: '全国の提供
   </div>
 </Base>
 <style>
+  .tier-jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:18px}.tier-jump a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:8px 6px;border:1.5px solid #175d50;border-radius:10px;background:#fff;color:#175d50;text-align:center;line-height:1.35;text-decoration:none}.tier-jump a:hover{background:#eff7f4}.tier-jump b{font-size:15px;font-weight:800}.tier-jump span{font-size:12px;color:#4f6658}
   .municipality-header-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:19px}.municipality-header-actions .official-jump{margin-top:0}.municipality-header-actions .diagnosis-jump{background:#fff;color:#175d50;border:1px solid #175d50}.municipality-header-actions .diagnosis-jump:hover{background:#edf4ef}@media(max-width:600px){.municipality-header-actions{display:grid;grid-template-columns:1fr}}
   .municipality-area-page{max-width:1040px;padding-top:26px;padding-bottom:28px}.municipality-area-header{max-width:920px}.area-eyebrow{font-size:14px;font-weight:700;color:#175d50;margin:20px 0 8px}.municipality-area-header h1{font-size:clamp(26px,3.1vw,36px);font-weight:800;line-height:1.55}.municipality-area-header>p:last-of-type{font-size:16px;line-height:1.95;color:#4b6055;margin-top:15px}.official-jump{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:6px;background:#175d50;color:#fff;font-size:15px;font-weight:700;line-height:1.7;padding:12px 20px;margin-top:19px}.official-jump:hover{background:#103c36}.municipality-facts{border:1px solid #cfdfd5;border-radius:8px;background:#fff;padding:23px;margin-top:28px}.municipality-facts h2{font-size:22px;font-weight:700;line-height:1.6}.municipality-facts dl{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:16px;margin-top:14px}.municipality-facts dl>div{background:#f3f7f4;border-radius:5px;padding:16px}.municipality-facts dt{font-size:14px;color:#546b5b}.municipality-facts dd{font-size:20px;font-weight:700;line-height:1.6;margin-top:5px}.municipality-facts dd span{display:block;font-size:13px;font-weight:400;line-height:1.8;color:#596e60;margin-top:5px}.municipality-facts>p{font-size:15px;line-height:1.9;color:#506658;margin-top:15px}.municipality-facts a{color:#175d50;text-decoration:underline}.existing-area-detail{background:#edf5ef;border:1px solid #c5dace;border-radius:7px;padding:21px;margin-top:24px}.existing-area-detail h2{font-size:20px;font-weight:700;line-height:1.65}.existing-area-detail p{font-size:15px;line-height:1.9;margin:10px 0}.existing-area-detail a{display:inline-block;min-height:44px;padding:9px 0;font-size:15px;font-weight:700;color:#175d50;text-decoration:underline;text-underline-offset:4px}.city-wards,.address-preparation,.municipality-next,.other-municipalities{margin-top:36px}.city-wards h2,.address-preparation h2,.municipality-next h2,.other-municipalities h2{font-size:25px;font-weight:800;line-height:1.6}.city-wards ul,.other-municipalities ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:17px 0 0}.city-wards a,.other-municipalities li a{display:block;min-height:44px;border:1px solid #d1dfd5;border-radius:5px;background:#fff;padding:10px 14px;font-size:15px;line-height:1.65;color:#175d50}.address-preparation>p{font-size:16px;line-height:1.9;color:#506658;margin:10px 0 17px}.address-preparation ol{list-style:decimal;padding-left:25px;margin:0}.address-preparation li{padding-left:5px;margin-top:18px}.address-preparation li::marker{font-weight:700;color:#175d50}.address-preparation h3{font-size:18px;font-weight:700;line-height:1.7}.address-preparation li p{font-size:16px;line-height:1.9;color:#526659;margin-top:6px}.municipality-next>div{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:16px;margin-top:17px}.municipality-next article{border:1px solid #d2e0d6;border-radius:7px;background:#fff;padding:20px}.municipality-next h3{font-size:18px;font-weight:700;line-height:1.7}.municipality-next article p{font-size:16px;line-height:1.9;color:#526659;margin-top:8px}.all-municipalities-link{display:inline-block;min-height:44px;font-size:15px;font-weight:700;line-height:1.8;color:#175d50;text-decoration:underline;text-underline-offset:4px;padding:10px 0;margin-top:15px}.municipality-next article p a{color:#175d50;font-weight:700;text-decoration:underline;text-underline-offset:3px}.municipality-faq{margin-top:36px}.municipality-faq h2{font-size:25px;font-weight:800;line-height:1.6}.municipality-faq dl{margin-top:14px;display:grid;gap:10px}.municipality-faq dl>div{border:1px solid #d2e0d6;border-radius:7px;background:#fff;padding:16px 18px}.municipality-faq dt{font-size:16px;font-weight:700;line-height:1.7;color:#173d2b}.municipality-faq dd{font-size:15px;line-height:1.9;color:#4f6658;margin-top:6px}@media(max-width:600px){.municipality-faq h2{font-size:22px}}.municipality-sources{margin-top:36px;border-top:1px solid #d4dfd7;padding-top:24px;color:#53685a;font-size:14px;line-height:1.9}.municipality-sources h2{font-size:18px;font-weight:700;margin-bottom:12px}.municipality-sources a{color:#175d50;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.municipality-sources>a{display:inline-block;padding:10px 0;margin-top:10px}@media(max-width:600px){.municipality-area-page{padding-top:20px}.municipality-area-header h1{font-size:27px}.desktop-break{display:none}.official-jump{display:flex}.municipality-facts{padding:18px}.municipality-facts dl,.municipality-next>div{grid-template-columns:1fr}.city-wards h2,.address-preparation h2,.municipality-next h2,.other-municipalities h2{font-size:22px}.municipality-next article{padding:18px}}
 </style>

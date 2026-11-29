@@ -21,12 +21,14 @@ const bbiqAd = areaTiers.fixed.bbiqAffiliatePrefectures.includes(prefCode) ? res
 const collab = resolveList(areaTiers.fixed.collab);
 const routers = resolveList(areaTiers.homeRouter.items);
 const shortTerm = resolveList(areaTiers.shortTerm.items as string[]);
+// 漫画LP /manga/wifi-rental/ を公開したら、ここに '/manga/wifi-rental/' を入れる（それまでは出さない）
+const rentalMangaHref: string | null = null;
 ---
 <section class="area-tiers" aria-labelledby="area-tiers-title">
   <h2 id="area-tiers-title">{placeName}で使い方から選ぶ、ネット回線の3つの種類</h2>
   <p class="at-lead"><strong>{placeName}で迷ったら、決め手は3つ。何年住むか、工事ができるか、家族のスマホの会社。</strong>下の3つから、いまの暮らしに近いものを選んでください。（料金は、公式・申込み窓口で確かめた通常の料金）</p>
 
-  <div class="at-tier">
+  <div class="at-tier" id="tier-fixed">
     <h3><span class="at-num">1</span><span set:html={ph(areaTiers.fixed.title)} /></h3>
     <p class="at-pick">{areaTiers.fixed.lead}</p>
     {regionalLines.length > 0 && (
@@ -54,7 +56,7 @@ const shortTerm = resolveList(areaTiers.shortTerm.items as string[]);
     </ul>
   </div>
 
-  <div class="at-tier">
+  <div class="at-tier" id="tier-router">
     <h3><span class="at-num">2</span><span set:html={ph(areaTiers.homeRouter.title)} /></h3>
     <p class="at-pick">{areaTiers.homeRouter.lead}</p>
     <ul class="at-grid">
@@ -71,9 +73,10 @@ const shortTerm = resolveList(areaTiers.shortTerm.items as string[]);
   </div>
 
   {shortTerm.length > 0 && (
-    <div class="at-tier">
+    <div class="at-tier" id="tier-rental">
       <h3><span class="at-num">3</span><span set:html={ph(areaTiers.shortTerm.title)} /></h3>
       <p class="at-pick">{areaTiers.shortTerm.lead}</p>
+      {rentalMangaHref && <a class="at-more" href={rentalMangaHref}>工事までのつなぎや、数日〜1か月の利用で迷ったら：漫画でわかる「損しないレンタル日数と返し方」を見る →</a>}
       <ul class="at-grid">
         {shortTerm.map((c) => (
           <li class="at-card"><strong>{c.name}</strong><span class="at-line">{c.line}</span><AffiliateButton provider={c} actionFirst={true} showBanner={false} ctaLabel="申込み窓口で料金・受け取り・返し方を確認する →" notice="押しただけでは申込みになりません。" /></li>
@@ -86,7 +89,7 @@ const shortTerm = resolveList(areaTiers.shortTerm.items as string[]);
   .area-tiers { margin-top: 32px; }
   .area-tiers h2 { font-size: 25px; font-weight: 800; line-height: 1.6; }
   .at-lead { margin-top: 8px; font-size: 15px; line-height: 1.9; color: #4f6658; }
-  .at-tier { margin-top: 20px; padding: 18px; border: 1px solid #d2e0d6; border-radius: 10px; background: #fff; }
+  .at-tier { scroll-margin-top: 80px; margin-top: 20px; padding: 18px; border: 1px solid #d2e0d6; border-radius: 10px; background: #fff; }
   .at-tier h3 { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; line-height: 1.6; color: #173d2b; }
   .at-tier h3 .at-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #175d50; color: #fff; font-size: 15px; flex-shrink: 0; }
   .at-tier h3 :global(.phrase) { white-space: nowrap; }
