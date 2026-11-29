@@ -11,16 +11,34 @@ const crumbs=[{name:'総合トップ',href:'/'},{name:'回線・スマホ診断'
 <Base title="ネット回線診断｜スマホのセット割で選ぶ光回線・ホームルーター（5問・30秒）" description="今のスマホの会社・台数・住まい・工事・都道府県の5問で、セット割が使える光回線とホームルーター、家族で毎月いくら安くなるかの目安がわかります。くわしい家族の料金比較もできます。" jsonLd={[breadcrumbLd(SITE.url,crumbs)]}>
   <div class="household-page site-container">
     <Breadcrumbs items={[crumbs[0],{name:crumbs[1].name}]} />
-    <header class="diagnosis-page-heading"><p>スマホとのセット割から、かんたん比較</p><h1>ネット回線・通信費の診断</h1><p>5つの質問にタップで答えるだけ。家族で毎月いくら安くなるかがわかります。</p></header>
-    <p class="manga-reading-link"><a href="/manga/setwari/">セット割のしくみを漫画で読む（3分）→</a>　<a href="/manga/family-telecom/">見直し方を6コマ漫画で読む →</a></p>
-    <SetWariDiagnosis />
+    <header class="diagnosis-page-heading"><h1>30秒・5問でわかる ネット回線とセット割の診断</h1><p>名前・住所の入力なし／回答は保存しません（公式情報・確認日つき）</p></header>
+    
+    <SetWariDiagnosis compactHead />
+    <p class="manga-reading-link"><a href="/manga/setwari/">漫画でしくみを読む（3分）→</a><span aria-hidden="true">｜</span><a href="#diagnosis-form" data-open-detail>最初から今の支払いを入れて、細かく計算する →</a></p>
+    <div class="detail-wrap" data-detail-wrap>
     <section class="detail-diagnosis" aria-labelledby="detail-diagnosis-title"><h2 id="detail-diagnosis-title">くわしく計算する（家族の今の料金と比べる）</h2><p>スマホの料金プラン・ギガ数・今の支払い・乗換え費用まで入れると、乗換え前と後をくわしく比べられます。</p></section>
     <HouseholdDiagnosis />
+    </div>
     <MangaShelf ids={["kojin","sim"]} heading="漫画で読む：見直しのコツ" compact />
     <section class="method"><h2>計算に入れる条件と確認すること</h2><p>掲載した代表プランの通常料金と、対象となる家族割・セット割を比較します。各自宅回線について、入力された通信量とブランド・店舗の希望を満たすスマホの組合せを探し、利用期間の参考費用から、受け取る想定を選んだ特典を差し引いた順に最大3案を表示します。</p><p>回線の提供・通信品質・通話条件は住所や利用状況で変わります。費用を確認できないプランやpovoの都度購入、建物ごとに料金が変わるプランは、定額の自動比較に含めません。全商品・すべての割引を網羅した順位ではありません。</p><p><a href="/hikari/area/">全国の提供エリア確認</a> ／ <a href="/mobile/">掲載中のスマホ・SIM</a> ／ <a href="/guides/hikari-one-year/">1年利用の総額比較</a> ／ <a href="/about/">編集方針</a></p></section>
   </div>
 </Base>
+<script>
+  // くわしい計算は、5問に答えている間はたたむ。結果の「差額を計算する」か、下の小さなリンクで開く。ほかのページから直接来たとき（#diagnosis-form・?goal=）は最初から開く
+  const wrap = document.querySelector<HTMLElement>('[data-detail-wrap]');
+  if (wrap) {
+    const q = new URLSearchParams(location.search);
+    const direct = location.hash === '#diagnosis-form' || q.has('goal') || q.has('points');
+    if (!direct) wrap.classList.add('is-collapsed');
+    const open = () => { wrap.classList.remove('is-collapsed'); };
+    document.addEventListener('shindan:open-detail', open);
+    document.querySelectorAll('[data-open-detail]').forEach((a) => a.addEventListener('click', open));
+  }
+</script>
 <style>
+.detail-wrap.is-collapsed{display:none}
+.manga-reading-link span{margin:0 8px;color:#9bb0a3}
+
 .diagnosis-page-heading{margin-top:22px;max-width:860px}.diagnosis-page-heading>p:first-child{font-size:13px;font-weight:700;color:#175d50;line-height:1.8}.diagnosis-page-heading h1{font-size:clamp(27px,3.4vw,38px);font-weight:800;line-height:1.5;margin-top:5px}.diagnosis-page-heading>p:last-child{font-size:16px;line-height:1.9;color:#52685a;margin-top:11px}
 .manga-reading-link{font-size:13px;line-height:1.9;margin:15px 0 18px}.manga-reading-link a{color:#175d50;text-decoration:underline;text-underline-offset:4px}
 .household-page{max-width:1120px;padding-top:24px;padding-bottom:45px}.household-page :global(.visual-hero){margin-top:18px}.family-start{display:inline-flex;align-items:center;justify-content:center;min-height:54px;border-radius:6px;background:#ea580c;color:#fff;font-size:17px;font-weight:800;line-height:1.7;padding:14px 24px;margin-top:18px}.family-start:hover{background:#c2410c}.family-start:focus-visible{outline:3px solid #175d50;outline-offset:4px}.method{margin-top:35px;border-top:1px solid #d3dfd7;padding-top:24px}.method h2{font-size:23px;font-weight:800;line-height:1.7}.method p{font-size:15px;line-height:1.95;color:#52685a;margin-top:13px}.method a{color:#175d50;text-decoration:underline;text-underline-offset:4px}@media(max-width:700px){.family-start{display:flex;width:100%;font-size:16px;padding:13px 15px}.household-page{padding-top:18px}}
