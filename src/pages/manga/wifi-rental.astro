@@ -73,7 +73,7 @@ const articleLd = { '@context': 'https://schema.org', '@type': 'Article', headli
       speakers={{ 'ママ': '#b45b36', 'ミナ': '#6b7c3a', '夫': '#3d6a8c' }}
       pointsTitle="まとめ：使う期間で、3つに分ける"
       fictionNote={fiction}
-      fictionAtEnd={true}
+      earlyAfter=""
       quick={{ lead: '時間をかけずに、結論だけ見たい方へ', links: [{ href: '#rental-mini', label: '2社の料金・送料のくらべ表へ ↓' }, { href: '/shindan/#setwari', label: '30秒で回線を診断する →' }] }}
     >
       <aside slot="after-p3" class="wr-box" aria-label="期間で選ぶ早見">
@@ -81,7 +81,7 @@ const articleLd = { '@context': 'https://schema.org', '@type': 'Article', headli
         <ul><li><b>数日〜1か月くらい</b>なら、レンタルWi-Fi</li><li><b>半年〜1年以上</b>使うなら、工事のいらないホームルーターや光回線も並べてくらべる</li></ul>
         <a href="#rental-mini">先に2社の料金表を見る ↓</a>
       </aside>
-      <section slot="after-p4" id="rental-mini" class="wr-table" aria-labelledby="rental-mini-title">
+      <section slot="after-p4" id="rental-mini" class="wr-table" data-sticky-hide aria-labelledby="rental-mini-title">
         <h3 id="rental-mini-title">2社の料金と送料（いちばん安い機種・税込）</h3>
         <div class="wr-table-wrap" tabindex="0" aria-label="横にスクロールできます">
           <table>
@@ -92,7 +92,7 @@ const articleLd = { '@context': 'https://schema.org', '@type': 'Article', headli
         <p class="wr-note">各社の公式サイトで{checked}に確認。機種・容量・受け取り方で料金は変わります。在庫・発送の締切は日によって変わるので、申し込む前にリンク先で確かめてください。</p>
         <a class="wr-jump" href="#rental-cards">くわしい条件・申込み窓口へ ↓</a>
       </section>
-      <div id="rental-cards" class="wr-cards">
+      <div id="rental-cards" class="wr-cards" data-sticky-hide>
         <OfferCard id="rental-wifi-yasan" heading="送料こみ：2週間6,560円・1か月6,950円（月20GB）" notice="押しただけでは注文になりません。受け取る日・送料・返し方は、申し込む前にリンク先で確かめられます。" />
         <OfferCard id="rental-wifi-dotcom" heading="送料こみ：2週間7,227円・1か月7,232円（1日1GB）。コンビニ受け取り・自動延長" notice="押しただけでは注文になりません。受け取る日・送料・返し方は、申し込む前にリンク先で確かめられます。" />
       </div>
@@ -122,17 +122,4 @@ const articleLd = { '@context': 'https://schema.org', '@type': 'Article', headli
   .wr-long p { font-size: 15px; line-height: 1.85; color: #4a3a2f; }
   .wr-long a { display: flex; align-items: center; justify-content: center; min-height: 56px; margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: #b45b36; color: #fff; font-size: 16px; font-weight: 800; text-align: center; text-decoration: none; }
   .wr-long a:hover { background: #9b482b; }
-  :global(.mlp-sticky.is-hidden) { transform: translateY(110%); transition: transform .25s; }
-  :global(.mlp-sticky) { transition: transform .25s; }
 </style>
-<script>
-  // 2社の申込みカードや表が見えている間は、画面の下の固定ボタンを隠す（申込みボタンと重ならないように）
-  const sticky = document.querySelector<HTMLElement>('.mlp-sticky');
-  const targets = ['#rental-cards', '#rental-mini', 'footer'].map((s) => document.querySelector(s)).filter(Boolean) as Element[];
-  if (sticky && targets.length) {
-    const seen = new Set<Element>();
-    const update = () => sticky.classList.toggle('is-hidden', seen.size > 0);
-    const io = new IntersectionObserver((entries) => { for (const e of entries) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); } update(); });
-    targets.forEach((t) => io.observe(t));
-  }
-</script>

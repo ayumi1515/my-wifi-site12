@@ -90,7 +90,7 @@ const nationalGuides = [
   { tag: '安全', title: '偽SMS・フィッシング詐欺の見分け方｜開く前に見る5つと、入力してしまったときの連絡先', href: '/security/phishing/', date: securityFacts.checkedAt },
 ].filter((x): x is { tag: string; title: string; href: string; date: string } => !!x);
 // ③ 漫画：上は家族・個人向けの4本だけ。会社・お店向けは下の「会社・お店向け」へ
-const familyManga = ['kojin', 'sim', 'card', 'sagi'];
+const familyManga = ['kojin', 'wifi-rental', 'sim', 'card', 'sagi'];
 const bizManga = ['houjin', 'hkeitai', 'copy', 'hcard', 'mise-net', 'ransom'];
 const checkedMonth = `${homeData.checkedAt.slice(0, 4)}年${Number(homeData.checkedAt.slice(5, 7))}月`;
 const learning = ['study-sapuri-toeic', 'study-sapuri-daily'].map((id) => offers.find((o) => o.id === id)).filter((o) => o !== undefined);
@@ -115,7 +115,7 @@ const collectionLd = { '@context': 'https://schema.org', '@type': 'CollectionPag
           <h1>家族のスマホとネット、<br /><span>まとめて見直す。</span></h1>
           <p class="hx-lead">今のスマホの会社から、セット割が使える光回線とホームルーターを比べられます。料金・還元の条件・解約金まで、かくさず載せています。</p>
           <a class="btn-main" href="/shindan/#setwari" data-diag-watch="hero">30秒で通信費を診断する<span>タップで5問・名前や住所は不要</span></a>
-          <p class="hx-sub"><a href="#area">住まいの地域で回線をさがす</a><a href="#carrier">スマホの会社で比べる</a></p>
+          <p class="hx-sub"><a href="#area">住まいの地域で回線をさがす</a><a href="#carrier">スマホの会社で比べる</a><a href="/manga/wifi-rental/">ポケットWi-Fiを数日〜1か月だけ借りる</a></p>
         </div>
         <figure class="hx-visual">
           <img src={heroImage} alt="友だちのミナが、ママにスマホの画面を見せて説明している。" width="1200" height="800" fetchpriority="high" />
@@ -514,7 +514,7 @@ const collectionLd = { '@context': 'https://schema.org', '@type': 'CollectionPag
   @media (max-width: 640px) {
     .hx-inner { padding-block: 20px 30px; }
     /* 主役ボタンの下の2つのリンクを、スマホでも横並び1行に（押しやすい高さ44px） */
-    .hx-sub { flex-wrap: nowrap; gap: 0 14px; margin-top: 8px; }
+    .hx-sub { flex-wrap: wrap; gap: 2px 14px; margin-top: 8px; }
     .hx-sub a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13.5px; white-space: nowrap; }
     .btn-main { font-size: 18px; }
     .quick-options { grid-template-columns: 1fr 1fr; }

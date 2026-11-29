@@ -21,11 +21,15 @@ interface Props {
   fictionNote?: string;
   /** 悩みカードの上に出す「急ぐ人の逃げ道」 */
   quick?: { lead: string; links: { href: string; label: string }[] };
-  /** true なら、まとめの下にもフィクションの注記を出す */
+  /** true なら、まとめの下にもフィクションの注記を出す（既定 true） */
   fictionAtEnd?: boolean;
+  /** このコマ（img名）の後に「先に結論」（まとめの3つの見出し）を出す。既定 'p3'。出さないときは '' */
+  earlyAfter?: string;
 }
-const { base, kicker, title, lead, heroAlt, worries, chapters, points, cta, sticky, speakers, pointsTitle = 'まとめ：見直しの3つのポイント', quick, fictionAtEnd = false, fictionNote = 'この漫画はフィクションです。登場人物は実在しません。料金や割引は会社・プラン・条件で変わります。' } = Astro.props;
+const { base, kicker, title, lead, heroAlt, worries, chapters, points, cta, sticky, speakers, pointsTitle = 'まとめ：見直しの3つのポイント', quick, fictionAtEnd = true, earlyAfter = 'p3', fictionNote = 'この漫画はフィクションです。登場人物は実在しません。料金や割引は会社・プラン・条件で変わります。' } = Astro.props;
 // コマの後に差し込む中身（ページ側の名前つき slot）を先に作っておく
+// 逃げ道の帯は、ページ側で決めていなければ「まとめへ」と、いちばん大きいボタンの行き先にする
+const quickBar = quick ?? { lead: '時間をかけずに、結論だけ見たい方へ', links: [{ href: '#mlp-points', label: 'まとめ（3つのポイント）へ ↓' }, { href: cta.href, label: `${cta.label}${cta.href.startsWith('#') ? '' : ' →'}` }] };
 const insertNames = [...new Set(chapters.flatMap((c) => c.panels.map((p) => p.insert).filter(Boolean)))] as string[];
 const inserts: Record<string, string> = {};
 for (const n of insertNames) if (Astro.slots.has(n)) inserts[n] = await Astro.slots.render(n);
@@ -41,7 +45,7 @@ for (const n of insertNames) if (Astro.slots.has(n)) inserts[n] = await Astro.sl
     </div>
   </header>
 
-  {quick && <p class="mlp-quick"><span>{quick.lead}</span>{quick.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>}
+  <p class="mlp-quick"><span>{quickBar.lead}</span>{quickBar.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
 
   <section class="mlp-worries" aria-label="こんな悩みはありませんか">
     {worries.map((w) => (
@@ -74,13 +78,20 @@ for (const n of insertNames) if (Astro.slots.has(n)) inserts[n] = await Astro.sl
             {p.note && <p class="mlp-note">{p.note}</p>}
           </figcaption>
         </figure>
+        {earlyAfter && p.img === earlyAfter && (
+          <aside class="mlp-early" aria-label="先に結論">
+            <p class="mlp-early-title">先に結論：{pointsTitle.replace(/^まとめ：/, '')}</p>
+            <ol>{points.map((pt) => <li>{pt.title}</li>)}</ol>
+            <a href="#mlp-points">まとめと次の一歩を見る ↓</a>
+          </aside>
+        )}
         {p.insert && inserts[p.insert] && <Fragment set:html={inserts[p.insert]} />}
         </>
       ))}
     </section>
   ))}
 
-  <section class="mlp-points" aria-labelledby="mlp-points-title">
+  <section class="mlp-points" id="mlp-points" aria-labelledby="mlp-points-title" data-sticky-hide>
     <h2 id="mlp-points-title">{pointsTitle}</h2>
     <ol>{points.map((p) => <li><strong>{p.title}</strong><span>{p.body}</span></li>)}</ol>
     <a class="mlp-cta is-big" href={cta.href}>{cta.label}<span>{cta.sub}</span></a>
@@ -90,6 +101,20 @@ for (const n of insertNames) if (Astro.slots.has(n)) inserts[n] = await Astro.sl
 
   <div class="mlp-sticky"><a href={sticky.href}>{sticky.label}</a></div>
 </div>
+
+<script>
+  // まとめ・申込みカード・表・フッターが見えている間は、画面の下の固定ボタンを隠す（申込みボタンと重ならないように）
+  const sticky = document.querySelector<HTMLElement>('.mlp-sticky');
+  const targets = [...document.querySelectorAll('[data-sticky-hide], .mlp-offers, footer')];
+  if (sticky && targets.length && 'IntersectionObserver' in window) {
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }
+      sticky.classList.toggle('is-hidden', seen.size > 0);
+    });
+    targets.forEach((t) => io.observe(t));
+  }
+</script>
 
 <style>
   .mlp { max-width: 720px; margin: 0 auto; padding-bottom: 90px; color: #23352e; }
@@ -112,6 +137,14 @@ for (const n of insertNames) if (Astro.slots.has(n)) inserts[n] = await Astro.sl
   .mlp-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 18px; padding: 12px 14px; border-radius: 10px; background: #e8f3ec; font-size: 14px; line-height: 1.7; color: #2f4d3d; }
   .mlp-quick span { width: 100%; font-weight: 700; }
   .mlp-quick a { font-weight: 800; color: #175d50; text-decoration: underline; text-underline-offset: 3px; min-height: 32px; display: inline-flex; align-items: center; }
+  .mlp-early { margin-top: 16px; padding: 14px 16px; border: 2px solid #175d50; border-radius: 12px; background: #fff; }
+  .mlp-early-title { font-size: 15px; font-weight: 800; color: #175d50; }
+  .mlp-early ol { margin: 6px 0 0; padding-left: 1.3em; display: grid; gap: 2px; }
+  .mlp-early li { font-size: 15px; line-height: 1.8; color: #2f4d3d; font-weight: 700; }
+  .mlp-early a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 800; color: #175d50; text-decoration: underline; text-underline-offset: 3px; }
+  .mlp-points { scroll-margin-top: 12px; }
+  .mlp-sticky { transition: transform .25s; }
+  .mlp-sticky.is-hidden { transform: translateY(110%); }
   .mlp-fiction { margin-top: 14px; font-size: 12px; line-height: 1.8; color: #6a7b70; }
   .mlp-chapter { margin-top: 30px; padding: 18px 14px; border-radius: 14px; background: #eef6f1 repeating-linear-gradient(45deg, rgba(23,93,80,.04) 0 10px, transparent 10px 20px); scroll-margin-top: 12px; }
   .mlp-badge { width: fit-content; margin: 0 auto; font-size: 13px; font-weight: 800; color: #fff; background: #175d50; border-radius: 999px; padding: 3px 14px; }

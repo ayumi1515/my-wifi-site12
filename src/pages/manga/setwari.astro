@@ -17,7 +17,7 @@ const chapters: MangaChapter[] = [
     { img: 'p3', alt: 'カフェで友だちのミナに相談するママ。ミナはスマホを見せている。', lines: [{ who: 'ミナ', text: '家のネットとスマホの会社をそろえると、「セット割」で毎月安くなることがあるよ。' }, { who: 'ママ', text: 'セット割？ うちも使えるのかな。', side: 'right' }] },
   ] },
   { id: 'ch2', title: 'セット割って、どんなしくみ？', panels: [
-    { img: 'p4', alt: '家とWi-Fiルーターから、3台のスマホに線がつながっている図。', narration: 'セット割は、スマホと組み合わせの決まった光回線などを家で使うと、スマホ1台ごとに毎月の料金が割り引かれるしくみ。家族の台数が多いと、割引の合計も大きくなることが多いです（割引できる台数には上限があります）。', note: '割引の額や対象の料金プランは会社ごとにちがいます。ワイモバイル・UQ mobileなどは、家族割とセット割を一緒に使えない場合があります。' },
+    { img: 'p4', alt: '家とWi-Fiルーターから、3台のスマホに線がつながっている図。', narration: 'セット割は、スマホと組み合わせの決まった光回線などを家で使うと、スマホ1台ごとに毎月の料金が割り引かれるしくみ。家族の台数が多いと、割引の合計も大きくなることが多いです（割引できる台数には上限があります）。', note: '割引の額や対象の料金プランは会社ごとにちがいます。ワイモバイル・UQ mobileなどは、家族割とセット割を一緒に使えない場合があります。' , insert: 'after-p4' },
     { img: 'p5', alt: 'スマホの画面をタップして質問に答えるママ。', lines: [{ who: 'ミナ', text: 'スマホの会社、台数、住まい、工事、都道府県。5つにタップで答えるだけで目安が出るよ。' }, { who: 'ママ', text: 'タップするだけなら、わたしにもできそう！', side: 'right' }] },
     { img: 'p6', alt: 'スマホの結果画面を見て、驚いてうれしそうなママ。', lines: [{ who: 'ママ', text: '家族で毎月、こんなに変わるかもしれないんだ…！' }], note: '診断の金額は、公式の料金をもとにした目安です。実際の割引は料金プランや条件で変わります。' },
   ] },
@@ -35,6 +35,14 @@ const points = [
   { title: '家族のスマホとネットの合計を知る', body: '明細を並べて、毎月の合計を書き出します。スマホは端末代と通信料を分けて見ます。' },
   { title: 'スマホの会社に合う光回線を選ぶ', body: 'セット割の対象の回線は、スマホの会社ごとに決まっています。多くの場合、家族の台数が多いと割引の合計も大きくなります（台数の上限や、家族割と一緒に使えない会社もあります）。' },
   { title: '住所と、やめるときのお金を確かめる', body: '光回線は住所で使えないことがあります。今の契約の解約金や端末の残りも、先に確かめましょう。' },
+];
+// 4コマ目の後の表：スマホの会社ごとのセット割（1台・月）。household-plans.json（2026-11-23 公式で確認）の割引額
+const setRows = [
+  ['ドコモ（ドコモ MAX・ドコモ mini など）', '1,210円', 'ドコモ光・home 5G'],
+  ['au（auバリューリンクプラン・スマホミニプラン＋ など）', '1,100円', 'ビッグローブ光・BBIQ など'],
+  ['UQ mobile（トクトクプラン2 など）', '1,100円', 'ビッグローブ光・BBIQ など'],
+  ['ソフトバンク（ミニフィット2・テイガク無制限 など）', '1,100円', 'SoftBank 光・SoftBank Air'],
+  ['ワイモバイル（シンプル3 S／M／L）', '1,650円', 'SoftBank 光・SoftBank Air'],
 ];
 const articleLd = { '@context': 'https://schema.org', '@type': 'Article', headline: '家族のスマホとネットをセット割で見直す（漫画）', description, inLanguage: 'ja', mainEntityOfPage: `${SITE.url}${path}`, datePublished: '2026-11-27', dateModified: '2026-11-27', author: { '@type': 'Organization', name: SITE.operator, url: `${SITE.url}/about/` }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' } };
 ---
@@ -55,10 +63,31 @@ const articleLd = { '@context': 'https://schema.org', '@type': 'Article', headli
       speakers={{ 'ママ': '#b45b36', 'パパ': '#3d6a8c', '娘': '#a0527a', 'ミナ': '#175d50' }}
     >
       <p class="mlp-more">鹿児島にお住まいなら、<a href="/hikari/kagoshima/">鹿児島の光回線の比較</a>もあわせてどうぞ。</p>
+      <section slot="after-p4" class="mt-table" data-sticky-hide aria-labelledby="set-table-title">
+        <h3 id="set-table-title">スマホの会社ごとのセット割（スマホ1台あたり・月・税込）</h3>
+        <div class="mt-wrap" tabindex="0" aria-label="横にスクロールできます">
+          <table>
+            <thead><tr><th scope="col">スマホの会社（対象のプランの例）</th><th scope="col">1台あたりの割引</th><th scope="col">組み合わせる家のネット</th></tr></thead>
+            <tbody>{setRows.map((r) => <tr><th scope="row">{r[0]}</th><td><strong>{r[1]}</strong></td><td>{r[2]}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="mt-note">各社の公式サイトで2026年11月23日に確認した、対象プランの最大の割引額です。プランによって割引額がちがったり、家のネット側に電話などのオプション（SoftBank 光は月550円〜）が要ったりします。家族の台数で合計が変わるので、くわしくは診断で確かめてください。</p>
+        <a href="/shindan/#setwari">30秒でうちのセット割を診断する →</a>
+      </section>
     </MangaLp>
   </div>
 </Base>
 <style>
+  .mt-table { margin-top: 16px; padding: 14px; border: 2px solid #175d50; border-radius: 12px; background: #fff; scroll-margin-top: 12px; }
+  .mt-table h3 { font-size: 17px; font-weight: 800; line-height: 1.6; color: #173d2b; }
+  .mt-wrap { margin-top: 10px; overflow-x: auto; }
+  .mt-table table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+  .mt-table th, .mt-table td { border: 1px solid #d3e1d7; padding: 8px 10px; text-align: left; vertical-align: top; }
+  .mt-table thead th { background: #e8f2eb; font-size: 13px; color: #2f4d3d; }
+  .mt-table tbody th { font-weight: 700; color: #173d2b; background: #f7fbf8; }
+  .mt-table td strong { color: #175d50; font-size: 15px; }
+  .mt-note { margin-top: 8px; font-size: 12.5px; line-height: 1.8; color: #5d6f63; }
+  .mt-table a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 800; color: #175d50; text-decoration: underline; text-underline-offset: 3px; }
   .mlp-more { margin-top: 14px; font-size: 14px; line-height: 1.8; color: #4f6a5a; }
   .mlp-more a { color: #175d50; font-weight: 700; text-decoration: underline; }
 </style>

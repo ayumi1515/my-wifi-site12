@@ -18,6 +18,7 @@ const lps = ids ? ids.map((id) => data.lps.find((l) => l.id === id)).filter((l):
           <strong class="ms-cover-title">{l.title}</strong>
         </span>
         <span class="ms-body">
+          <strong class="ms-body-title">{l.title}</strong>
           <span class="ms-short">{l.short}</span>
           <span class="ms-read">漫画で読む →</span>
         </span>
@@ -39,17 +40,25 @@ const lps = ids ? ids.map((id) => data.lps.find((l) => l.id === id)).filter((l):
   .ms-card:focus-visible { outline: 3px solid #ea580c; outline-offset: 3px; }
   .ms-cover { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #edf5ef; }
   .ms-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .ms-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,30,22,0) 28%, rgba(10,30,22,.6) 62%, rgba(10,30,22,.9) 100%); }
+  .ms-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,30,22,0) 12%, rgba(10,30,22,.62) 42%, rgba(10,30,22,.93) 100%); }
   .ms-badges { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; }
   .ms-badge { font-size: 12px; font-weight: 800; line-height: 1.5; color: #173d2b; background: rgba(255,255,255,.92); border-radius: 999px; padding: 2px 10px; }
   .ms-badge.is-time { color: #fff; background: #ea580c; }
-  .ms-cover-title { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 1; font-size: clamp(17px, 1.6vw, 20px); font-weight: 900; line-height: 1.45; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.45); }
+  .ms-cover-title { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 1; font-size: clamp(17px, 1.6vw, 20px); font-weight: 900; line-height: 1.45; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.75), 0 2px 10px rgba(0,0,0,.5); }
   .ms-body { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; }
   .ms-short { font-size: 14px; font-weight: 700; color: #4f6a5a; line-height: 1.6; }
   .ms-read { flex-shrink: 0; font-size: 14px; font-weight: 800; color: #c2410c; }
   .is-compact .ms-card { flex-direction: row; align-items: stretch; }
   .is-compact .ms-cover { width: 46%; aspect-ratio: auto; min-height: 150px; }
   .is-compact .ms-body { flex-direction: column; align-items: flex-start; justify-content: center; }
+  /* 横並び（PC）のときは絵の幅が狭いので、題名は絵の上ではなく、絵の外に濃い色で出す */
+  .ms-body-title { display: none; }
+  .is-compact .ms-cover-title { display: none; }
+  .is-compact .ms-cover::after { background: linear-gradient(180deg, rgba(10,30,22,.18) 0%, rgba(10,30,22,0) 40%); }
+  .is-compact .ms-body-title { display: block; font-size: 16px; font-weight: 800; line-height: 1.55; color: #173d2b; }
+  .is-compact .ms-short { font-size: 13px; font-weight: 600; }
+  .is-compact .ms-badges { top: 8px; left: 8px; right: 8px; }
+  .is-compact .ms-badge { font-size: 11px; padding: 2px 8px; white-space: nowrap; }
   /* スマホでは横にスワイプ（トップページ用）。次のカードが少し見えるようにする */
   .ms-swipe-hint { display: none; }
   .ms-more { margin-top: 10px; font-size: 14px; font-weight: 700; }
@@ -59,5 +68,10 @@ const lps = ids ? ids.map((id) => data.lps.find((l) => l.id === id)).filter((l):
     .is-swipe .ms-card { flex: 0 0 78%; scroll-snap-align: start; }
     .is-swipe .ms-swipe-hint { display: block; margin-top: 4px; font-size: 13px; color: #5d6f63; }
   }
-  @media (max-width: 600px) { .is-compact .ms-card { flex-direction: column; } .is-compact .ms-cover { width: 100%; aspect-ratio: 3 / 2; } }
+  @media (max-width: 600px) {
+    .is-compact .ms-card { flex-direction: column; } .is-compact .ms-cover { width: 100%; aspect-ratio: 3 / 2; }
+    /* スマホの縦並びでは、今までどおり絵の上に白い題名 */
+    .is-compact .ms-cover-title { display: block; } .is-compact .ms-body-title { display: none; }
+    .is-compact .ms-cover::after { background: linear-gradient(180deg, rgba(10,30,22,0) 12%, rgba(10,30,22,.62) 42%, rgba(10,30,22,.93) 100%); }
+  }
 </style>
