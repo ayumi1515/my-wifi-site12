@@ -22,7 +22,7 @@ const collab = resolveList(areaTiers.fixed.collab);
 const routers = resolveList(areaTiers.homeRouter.items);
 const shortTerm = resolveList(areaTiers.shortTerm.items as string[]);
 // 漫画LP /manga/wifi-rental/ を公開したら、ここに '/manga/wifi-rental/' を入れる（それまでは出さない）
-const rentalMangaHref: string | null = null;
+const rentalMangaHref: string | null = '/manga/wifi-rental/';
 ---
 <section class="area-tiers" aria-labelledby="area-tiers-title">
   <h2 id="area-tiers-title">{placeName}で使い方から選ぶ、ネット回線の3つの種類</h2>

@@ -1,0 +1,138 @@
+---
+// 漫画LP：光回線の工事まで・数日〜1か月だけのネット（レンタルWi-Fi）→ 提携2社の窓口と、長く使う人向けの診断
+// 台本は2026-11-29のGemini案をもとに、公式で確かめられないところを事実に合わせて直した。
+// きまり：セリフに金額を入れない（数字はコマの外の表へ）。体験談に見せない。絵はCodexの文字なしの絵。
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import MangaLp, { type MangaChapter } from '../../components/MangaLp.astro';
+import OfferCard from '../../components/OfferCard.astro';
+import { breadcrumbLd } from '../../lib/data';
+import { SITE } from '../../site.config.mjs';
+
+const path = '/manga/wifi-rental/';
+const title = '光回線の工事までネットがない！つなぎに借りるレンタルWi-Fiの選び方を漫画で';
+const description = '光回線の工事待ち・帰省・入院などで、数日〜1か月だけネットがほしいとき。2年契約をせずに必要な日数だけ借りるレンタルWi-Fiの選び方を漫画で。2社の送料こみの合計・届く日・返し方も表でくらべます（2026年11月29日に公式で確認）。';
+const crumbs = [{ name: '総合トップ', href: '/' }, { name: '漫画で読む', href: '/manga/' }, { name: 'レンタルWi-Fi', href: path }];
+const fiction = '※この漫画はフィクションです。登場人物・場面は実在しません。料金・受け取り方・補償などの条件は、申込み窓口・プラン・時期によって異なります。';
+const checked = '2026年11月29日';
+
+const chapters: MangaChapter[] = [
+  { id: 'ch1', title: '工事までネットがない空白の期間', panels: [
+    { img: 'p1', alt: '荷物が片付き始めたダイニングで、スマホを見ながら困った顔で向かい合うママと夫。', narration: '引っ越しの時期や建物の設備によっては、光回線を申し込んでから工事まで数週間あくことがあります。', lines: [{ who: 'ママ', text: 'えっ、光回線の工事が来月？それまで家のWi-Fiはどうなるの？' }, { who: '夫', text: 'パソコンの仕事もあるし、動画も見たら、スマホのギガがすぐなくなりそうだな…', side: 'right' }] },
+    { img: 'p2', alt: '夜のテーブルで、ノートパソコンとスマホを前にため息をつくママ。', narration: '数週間だけのために、2年などの契約期間がある回線を新しく契約すると、途中でやめるときの費用がかかることがあります。', lines: [{ who: 'ママ', text: 'ギガを追加で買うのも高いし、数週間のために別の回線を契約したら、やめるときにお金がかかりそう…' }] },
+    { img: 'p3', alt: '木のテーブルで向かい合うママとミナ。ミナが指を1本立てて説明し、ママが身を乗り出している。', narration: '工事待ち・帰省・入院・出張など、終わりが決まっている期間には、短く借りるという選び方があります。', lines: [{ who: 'ミナ', text: '使う期間が決まっているなら、契約するんじゃなくて、要る日数だけポケットWi-Fiを借りるやり方があるよ。', side: 'right' }, { who: 'ママ', text: 'えっ、レンタカーみたいに、数日や1か月だけでも借りられるの？' }], insert: 'after-p3' },
+  ] },
+  { id: 'ch2', title: '損しないための算数と、受け取り・返し方', panels: [
+    { img: 'p4', alt: '白い紙の左側と右側をペンで指して説明するミナと、うなずくママ。', narration: '日数が増えると、1日ごとの料金より「1か月パック」などのほうが合計を抑えられる窓口があります。', lines: [{ who: 'ミナ', text: '見るのは1日の値段だけじゃないよ。往復の送料と、何日から1か月パックのほうがムダがないか、の境目！', side: 'right' }, { who: 'ママ', text: 'なるほど。2週間をこえるなら、1か月パックのほうがムダがないこともあるんだね。' }], insert: 'after-p4' },
+    { img: 'p5', alt: '左は玄関で小包を受け取るママ、右は郵便ポストに返却用の封筒を入れるママ。', narration: '工事の立ち会いはいりません。届いたら電源を入れ、スマホやパソコンで本体のパスワードを入れてつなぎます（受け取り方・ポストで返せるかは、窓口ごとにちがいます）。', lines: [{ who: 'ママ', text: 'でも、借りたり返したりするのって、手続きがたいへんじゃない？' }, { who: 'ミナ', text: '家に届けてもらうほかに、空港やコンビニで受け取れる窓口もあるし、返すときはポストに入れるだけのお店もあるよ。', side: 'right' }] },
+    { img: 'p6', alt: '手のひらを前に出して注意をうながすミナと、真剣に聞くママ。テーブルに白い小さなルーター。', narration: 'レンタルWi-Fiにも弱点があります。1日や1か月に使える量に上限があり、こえると速度が遅くなる機種があること。何か月も続けて使うなら、家のネットの月額とくらべる必要があることです。', lines: [{ who: 'ミナ', text: '注意も2つ！外に持ち出せるぶん、なくしたりこわしたりが心配なら、補償の条件を先に見ること。それと、何か月も使うなら家のネットの月額とも並べてね。', side: 'right' }, { who: 'ママ', text: 'そっか。ずっと家で使うなら、家のネットもちゃんとくらべたほうがいいんだね！' }] },
+  ] },
+  { id: 'ch3', title: 'うちの条件だと、どの選び方？', panels: [
+    { img: 'p7', alt: '指を立てて笑顔で整理するミナと、すっきりした顔のママと夫。', narration: '使う期間と建物の条件を先に分けるだけで、やめるときの費用や、よけいな月額を払わずにすみます。', lines: [{ who: 'ミナ', text: '順番はかんたん！数日〜1か月くらいのつなぎならレンタル、工事ができない家で長く使うならホームルーター、2年以上家族で使うならスマホとセット割の光回線！', side: 'right' }, { who: '夫', text: 'うちは工事までの3週間をレンタルでつないで、来月からセット割の光回線にすればムダがないね！' }] },
+    { img: 'p8', alt: '片付いた新居で、白いルーターのそばでパソコンを使う夫と、ソファでくつろぐママ。', narration: '※漫画は選び方の例を描いたフィクションです。実際の料金・在庫・発送の締切は、下の表と各申込み窓口で確かめてください。', lines: [{ who: 'ママ', text: '申し込む前に「送料を入れた合計」と「いつ届くか」だけ、公式ページで見くらべておこうっと！' }, { who: '夫', text: '来月からの光回線も、家族のスマホと合わせていくらになるか、診断で確かめておこう。', side: 'right' }] },
+  ] },
+];
+const worries = [
+  { text: '工事まで数週間、スマホのギガがもたない', chapter: 'ch1', face: 'p2', facePos: '50% 35%' },
+  { text: '何日借りるといくら？受け取りと返し方は？', chapter: 'ch2', face: 'p4', facePos: '50% 35%' },
+  { text: 'レンタル・工事なし・光回線の境目はどこ？', chapter: 'ch3', face: 'p7', facePos: '50% 35%' },
+];
+const points = [
+  { title: '数日〜1か月くらいのつなぎなら、レンタルWi-Fi', body: '工事待ち・帰省・入院・出張など、終わりが決まっている期間に。送料を入れた合計と、届く日・返し方で選びます。' },
+  { title: '工事ができない家で長く使うなら、ホームルーター', body: 'コンセントに挿して使います。住所の電波エリアと、端末代・途中でやめるときの支払いを先に確かめます。' },
+  { title: '2年以上家族で使うなら、セット割の光回線', body: '家族のスマホの会社に合わせると、毎月のスマホ代から割引されます。工事の日と、やめるときの費用も見ておきます。' },
+];
+// 2社の数字（公式で2026/11/29に確認。くわしくは seo-plan.local/2026-11-29_レンタルWiFi2社_公式しらべ.md）
+const rows = [
+  ['送料こみの合計（2週間）', '6,560円（13泊14日）', '7,227円（13泊14日）'],
+  ['送料こみの合計（1か月）', '6,950円（1か月パック）', '7,232円（15〜31日）'],
+  ['いちばん安い機種の容量', '月20GB', '1日1GB'],
+  ['送料', '往復1,100円（返送用のレターパックつき）', '受け取り550円＋ポストで返す517円'],
+  ['届く日', '17時までの注文で当日発送。北海道・山口・九州・沖縄は最短の翌々日', '16時までの申込みで当日発送。北海道・沖縄は翌々日、ほかは翌日'],
+  ['受け取り', '自宅・ホテル・郵便局留め・空港・病院など（コンビニは不可）', '自宅・コンビニ・空港など'],
+  ['返し方', 'レターパックでポストへ（終了日の翌朝8時まで）', 'ポスト（翌朝8時まで）・コンビニ・空港・集荷など'],
+  ['延長', '自分で延長を注文（しないと延滞料金）', '手続きなしで自動延長（延長分の料金がかかる）'],
+  ['補償（入るかは選べる）', '1回550円', '1日55円'],
+];
+const articleLd = { '@context': 'https://schema.org', '@type': 'Article', headline: '光回線の工事までのつなぎに、レンタルWi-Fiを選ぶ（漫画）', description, inLanguage: 'ja', mainEntityOfPage: `${SITE.url}${path}`, datePublished: '2026-11-29', dateModified: '2026-11-29', author: { '@type': 'Organization', name: SITE.operator } };
+---
+<Base title={title} description={description} pr={true} jsonLd={[breadcrumbLd(SITE.url, crumbs), articleLd]}>
+  <div class="site-container">
+    <Breadcrumbs items={crumbs.map((c, i) => (i === crumbs.length - 1 ? { name: c.name } : c))} />
+    <MangaLp
+      base="/images/manga-lp/wifi-rental"
+      kicker="引っ越し・工事待ち｜漫画で3分"
+      title="光回線の工事までネットがない！つなぎの間だけ借りる「レンタルWi-Fi」の選び方"
+      lead="工事までの数週間や、帰省・入院の数日間だけ。2年の契約をせずに、要る日数だけ借りる方法を3分で整理します。"
+      heroAlt="引っ越し直後のリビングで、困った顔でスマホを見るママと、白い小さなルーターを見せるミナ。"
+      worries={worries}
+      chapters={chapters}
+      points={points}
+      cta={{ href: '#rental-cards', label: '2社の送料こみの合計を見る ↓', sub: '届く日・受け取り方・返し方もくらべる' }}
+      sticky={{ href: '#rental-mini', label: '2社の料金・送料をくらべる ↓' }}
+      speakers={{ 'ママ': '#b45b36', 'ミナ': '#6b7c3a', '夫': '#3d6a8c' }}
+      pointsTitle="まとめ：使う期間で、3つに分ける"
+      fictionNote={fiction}
+      fictionAtEnd={true}
+      quick={{ lead: '時間をかけずに、結論だけ見たい方へ', links: [{ href: '#rental-mini', label: '2社の料金・送料のくらべ表へ ↓' }, { href: '/shindan/#setwari', label: '30秒で回線を診断する →' }] }}
+    >
+      <aside slot="after-p3" class="wr-box" aria-label="期間で選ぶ早見">
+        <p class="wr-box-title">期間で選ぶ早見</p>
+        <ul><li><b>数日〜1か月くらい</b>なら、レンタルWi-Fi</li><li><b>半年〜1年以上</b>使うなら、工事のいらないホームルーターや光回線も並べてくらべる</li></ul>
+        <a href="#rental-mini">先に2社の料金表を見る ↓</a>
+      </aside>
+      <section slot="after-p4" id="rental-mini" class="wr-table" aria-labelledby="rental-mini-title">
+        <h3 id="rental-mini-title">2社の料金と送料（いちばん安い機種・税込）</h3>
+        <div class="wr-table-wrap" tabindex="0" aria-label="横にスクロールできます">
+          <table>
+            <thead><tr><th scope="col">くらべる所</th><th scope="col">WiFiレンタル屋さん</th><th scope="col">WiFiレンタルどっとこむ</th></tr></thead>
+            <tbody>{rows.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="wr-note">各社の公式サイトで{checked}に確認。機種・容量・受け取り方で料金は変わります。在庫・発送の締切は日によって変わるので、申し込む前にリンク先で確かめてください。</p>
+        <a class="wr-jump" href="#rental-cards">くわしい条件・申込み窓口へ ↓</a>
+      </section>
+      <div id="rental-cards" class="wr-cards">
+        <OfferCard id="rental-wifi-yasan" heading="送料こみ：2週間6,560円・1か月6,950円（月20GB）" notice="押しただけでは注文になりません。受け取る日・送料・返し方は、申し込む前にリンク先で確かめられます。" />
+        <OfferCard id="rental-wifi-dotcom" heading="送料こみ：2週間7,227円・1か月7,232円（1日1GB）。コンビニ受け取り・自動延長" notice="押しただけでは注文になりません。受け取る日・送料・返し方は、申し込む前にリンク先で確かめられます。" />
+      </div>
+      <aside class="wr-long">
+        <p><b>何か月も使う予定なら</b>、借り続けるより、家のネット（光回線・ホームルーター）とも月額を並べてくらべてください。家族のスマホとのセット割で、毎月の支払いが変わります。</p>
+        <a href="/shindan/#setwari">30秒で光回線・ホームルーターのセット割を診断する →</a>
+      </aside>
+    </MangaLp>
+  </div>
+</Base>
+<style>
+  .wr-box { margin-top: 16px; padding: 14px 16px; border: 2px solid #175d50; border-radius: 12px; background: #fff; }
+  .wr-box-title { font-size: 15px; font-weight: 800; color: #175d50; }
+  .wr-box ul { margin: 6px 0 0; padding-left: 1.2em; list-style: disc; }
+  .wr-box li { font-size: 15px; line-height: 1.85; color: #2f4d3d; }
+  .wr-box a, .wr-jump { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 800; color: #175d50; text-decoration: underline; text-underline-offset: 3px; }
+  .wr-table { margin-top: 16px; padding: 14px; border: 2px solid #175d50; border-radius: 12px; background: #fff; scroll-margin-top: 12px; }
+  .wr-table h3 { font-size: 17px; font-weight: 800; line-height: 1.6; color: #173d2b; }
+  .wr-table-wrap { margin-top: 10px; overflow-x: auto; }
+  .wr-table table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+  .wr-table th, .wr-table td { border: 1px solid #d3e1d7; padding: 8px 10px; text-align: left; vertical-align: top; }
+  .wr-table thead th { background: #e8f2eb; font-size: 13px; color: #2f4d3d; }
+  .wr-table tbody th { min-width: 120px; font-weight: 700; color: #173d2b; background: #f7fbf8; }
+  .wr-note { margin-top: 8px; font-size: 12.5px; line-height: 1.8; color: #5d6f63; }
+  .wr-cards { margin-top: 16px; display: grid; gap: 14px; scroll-margin-top: 12px; }
+  .wr-long { margin-top: 18px; padding: 16px; border-radius: 12px; background: #fff6ee; border: 1px solid #f0d2bd; }
+  .wr-long p { font-size: 15px; line-height: 1.85; color: #4a3a2f; }
+  .wr-long a { display: flex; align-items: center; justify-content: center; min-height: 56px; margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: #b45b36; color: #fff; font-size: 16px; font-weight: 800; text-align: center; text-decoration: none; }
+  .wr-long a:hover { background: #9b482b; }
+  :global(.mlp-sticky.is-hidden) { transform: translateY(110%); transition: transform .25s; }
+  :global(.mlp-sticky) { transition: transform .25s; }
+</style>
+<script>
+  // 2社の申込みカードや表が見えている間は、画面の下の固定ボタンを隠す（申込みボタンと重ならないように）
+  const sticky = document.querySelector<HTMLElement>('.mlp-sticky');
+  const targets = ['#rental-cards', '#rental-mini', 'footer'].map((s) => document.querySelector(s)).filter(Boolean) as Element[];
+  if (sticky && targets.length) {
+    const seen = new Set<Element>();
+    const update = () => sticky.classList.toggle('is-hidden', seen.size > 0);
+    const io = new IntersectionObserver((entries) => { for (const e of entries) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); } update(); });
+    targets.forEach((t) => io.observe(t));
+  }
+</script>
