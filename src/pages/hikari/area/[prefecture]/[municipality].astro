@@ -40,7 +40,7 @@ const regionalGuides: Record<string, { href: string; label: string }> = {
   'メガ・エッグ': { href: '/guides/megaegg-vs-docomo-hikari/', label: 'メガ・エッグとドコモ光のセット割・3年目からの月額を比較' },
 };
 // 県ごとの光回線の選び方の記事
-const prefGuides: Record<string, { href: string; label: string }> = { '20': { href: '/guides/nagano-hikari/', label: '長野県の光回線の選び方（コミュファ光の42市町村と、使えない地域のセット割）' }, '18': { href: '/guides/fukui-hikari/', label: '福井県の光回線の選び方（地域のケーブルテレビの光と、セット割で選ぶ光コラボ）' } };
+const prefGuides: Record<string, { href: string; label: string }> = { '20': { href: '/guides/nagano-hikari/', label: '長野県の光回線の選び方（コミュファ光の42市町村と、使えない地域のセット割）' }, '18': { href: '/guides/fukui-hikari/', label: '福井県の光回線の選び方（地域のケーブルテレビの光と、セット割で選ぶ光コラボ）' }, '43': { href: '/guides/kumamoto-miyazaki-pocket-wifi-rental/', label: '熊本・宮崎のポケットWi-Fiレンタル（阿蘇くまもと空港・熊本駅で受け取る場合と宅配の総額）' }, '45': { href: '/guides/kumamoto-miyazaki-pocket-wifi-rental/', label: '熊本・宮崎のポケットWi-Fiレンタル（宮崎駅で受け取る場合と宅配の総額）' } };
 const prefGuide = prefGuides[p.code];
 const regionalGuide = lines.map((l) => regionalGuides[l.name]).find(Boolean);
 // 3段目（短期レンタル）は、掲載できる案件があるときだけ出る

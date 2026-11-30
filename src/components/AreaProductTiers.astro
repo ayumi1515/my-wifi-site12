@@ -76,6 +76,7 @@ const rentalMangaHref: string | null = '/manga/wifi-rental/';
     <div class="at-tier" id="tier-rental">
       <h3><span class="at-num">3</span><span set:html={ph(areaTiers.shortTerm.title)} /></h3>
       <p class="at-pick">{areaTiers.shortTerm.lead}</p>
+      <a class="at-more" href="/guides/hikari-koji-rental/">光回線の工事が引っ越しに間に合わないとき：各社の「開通までの無料レンタル」の条件を見る →</a>
       {rentalMangaHref && <a class="at-more" href={rentalMangaHref}>工事までのつなぎや、数日〜1か月の利用で迷ったら：漫画でわかる「損しないレンタル日数と返し方」を見る →</a>}
       <ul class="at-grid">
         {shortTerm.map((c) => (

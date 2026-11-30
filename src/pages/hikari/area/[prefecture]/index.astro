@@ -26,7 +26,7 @@ const regionalGuides: Record<string, { href: string; label: string; who: string 
   'メガ・エッグ': { href: '/guides/megaegg-vs-docomo-hikari/', label: 'メガ・エッグとドコモ光のセット割・3年目からの月額を比較', who: '中国電力グループの光回線' },
 };
 // 県ごとの光回線の選び方の記事
-const prefGuides: Record<string, { href: string; label: string }> = { '20': { href: '/guides/nagano-hikari/', label: '長野県の光回線の選び方（コミュファ光の42市町村と、使えない地域のセット割）' }, '18': { href: '/guides/fukui-hikari/', label: '福井県の光回線の選び方（地域のケーブルテレビの光と、セット割で選ぶ光コラボ）' } };
+const prefGuides: Record<string, { href: string; label: string; lead?: string; note?: string }> = { '20': { href: '/guides/nagano-hikari/', label: '長野県の光回線の選び方（コミュファ光の42市町村と、使えない地域のセット割）' }, '18': { href: '/guides/fukui-hikari/', label: '福井県の光回線の選び方（地域のケーブルテレビの光と、セット割で選ぶ光コラボ）' }, '43': { href: '/guides/kumamoto-miyazaki-pocket-wifi-rental/', label: '熊本・宮崎のポケットWi-Fiレンタル（阿蘇くまもと空港・熊本駅で受け取る場合と宅配の総額）', lead: '数日〜1か月だけネットを使うなら、駅や空港で受け取るか、宅配で受け取るかで総額と届く日が変わります。', note: '（2週間の総額と、九州に届くまでの日数）' }, '45': { href: '/guides/kumamoto-miyazaki-pocket-wifi-rental/', label: '熊本・宮崎のポケットWi-Fiレンタル（宮崎駅で受け取る場合と宅配の総額）', lead: '数日〜1か月だけネットを使うなら、駅で受け取るか、宅配で受け取るかで総額と届く日が変わります。', note: '（2週間の総額と、九州に届くまでの日数）' } };
 const prefGuide = prefGuides[p.code];
 const regionalGuide = ((regional.prefectures as Record<string, { name: string }[]>)[p.code] ?? []).map((l) => ({ name: l.name, ...regionalGuides[l.name] })).find((g) => g.href);
 import offersData from '../../../../data/offers.json';
@@ -59,7 +59,7 @@ const rentalText = rentalFrom ? `ポケットWi-Fiレンタル（1日${rentalFro
       <p>光回線の1ギガと10ギガ、ホームルーターの4Gと5Gは同じ提供範囲とは限りません。希望するプランを指定して確認してください。</p>
     </section>
     {hasBbiq && <aside class="compare-link"><p>{p.name}ではBBIQ（九州電力グループの光回線）も提供されています。</p><a href="/guides/bbiq-vs-biglobe-hikari/">BBIQとビッグローブ光の料金・電気セット割を比較</a><span>（鹿児島の料金を例に比較）</span></aside>}
-    {prefGuide && <aside class="compare-link"><p>{p.name}で光回線を選ぶときの決め手を、公式の料金とセット割で整理しました。</p><a href={prefGuide.href}>{prefGuide.label}</a><span>（家族3台の実質の月額も計算）</span></aside>}
+    {prefGuide && <aside class="compare-link"><p>{prefGuide.lead ?? `${p.name}で光回線を選ぶときの決め手を、公式の料金とセット割で整理しました。`}</p><a href={prefGuide.href}>{prefGuide.label}</a><span>{prefGuide.note ?? '（家族3台の実質の月額も計算）'}</span></aside>}
     {regionalGuide && <aside class="compare-link"><p>{p.name}では{regionalGuide.name}（{regionalGuide.who}）も提供されています（一部の地域の場合があります）。</p><a href={regionalGuide.href}>{regionalGuide.label}</a><span>（家族3台の割引額も計算）</span></aside>}
     <NationalMunicipalityList prefecture={p} />
     <NationalInternetChecks region={p.nttRegion} />
