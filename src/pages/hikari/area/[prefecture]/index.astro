@@ -41,7 +41,7 @@ const rentalText = rentalFrom ? `ポケットWi-Fiレンタル（1日${rentalFro
     <header class="national-area-header">
       <p class="area-eyebrow">全国のネット回線・Wi-Fiのエリア確認</p>
       <h1>{p.name}で使える回線を、<br class="desktop-break" />市区町村と住所から確かめる</h1>
-      <p>光回線やホームルーターは、同じ{p.name}でも住所・建物・契約するプランによって使えるものが変わります。まず市区町村を選び、公式の住所検索で確認しましょう。</p>
+      <p><strong>{p.name}のネットは3通り。</strong>長く住むなら光回線のくらべ、工事ができないなら工事なしのホームルーター、数日〜1か月なら{rentalFrom ? `1日${rentalFrom}円〜（送料別）の` : ''}レンタルWi-Fi。使える回線は住所・建物・プランで変わるので、市区町村を選んで公式の住所検索で確かめます。</p>
       <nav class="area-jump-links" aria-label="このページの案内">
         <a href="#municipality-directory-title">市区町村から探す</a>
         <a href="#official-area-check">公式のエリア検索へ</a>
