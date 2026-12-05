@@ -89,13 +89,7 @@
       "href": "https://px.a8.net/svt/ejp?a8mat=2ZPIW9+FT6FVE+ZXM+1BN3TU",
       "label": "引越しの料金を比べて予約する",
       "pixel": "https://www17.a8.net/0.gif?a8mat=2ZPIW9+FT6FVE+ZXM+1BN3TU",
-      "banner": {
-        "href": "https://px.a8.net/svt/ejp?a8mat=2ZPIW9+FT6FVE+ZXM+1BO6EP",
-        "src": "https://www22.a8.net/svt/bgt?aid=180909801956&wid=002&eno=01&mid=s00000004657008007000&mc=1",
-        "width": 300,
-        "height": 250,
-        "pixel": "https://www16.a8.net/0.gif?a8mat=2ZPIW9+FT6FVE+ZXM+1BO6EP"
-      }
+      "banner": null
     },
     "note": "引っ越し業者の料金をネットでくらべて予約できる窓口（運営：株式会社エイチームライフデザイン）。公式では、利用は無料（引っ越し代は業者に直接払う）。予約サービスは最大22社の料金をネット上でくらべてそのまま予約でき、電話・メールのやりとりはいらない（引っ越し予定日の3〜90日前に申込み）。一括見積もり（最大10社）を頼むと、約2日以内に業者から電話かメールが来る。予約のキャンセルは業者に直接連絡する（2026年12月5日に公式サイトで確認）。",
     "guideSlugs": [
