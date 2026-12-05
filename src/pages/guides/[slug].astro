@@ -7,6 +7,7 @@ import CostStory from '../../components/CostStory.astro';
 import ShortTermCost from '../../components/ShortTermCost.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AffiliateButton from '../../components/AffiliateButton.astro';
+import OfferCard from '../../components/OfferCard.astro';
 import PointsComparison from '../../components/PointsComparison.astro';
 import CancellationGuide from '../../components/CancellationGuide.astro';
 import RelatedConnectivityLinks from '../../components/RelatedConnectivityLinks.astro';
@@ -52,6 +53,7 @@ const articleLd = { '@context':'https://schema.org','@type':'Article',headline:g
             {section.table && <><p class="table-scroll-hint" id={`${section.id}-scroll-hint`}>表は横にスクロールできます</p><div class="article-table" role="region" aria-label={`${section.title}の比較表`} aria-describedby={`${section.id}-scroll-hint`} tabindex="0"><table><caption>{section.title}の比較</caption><thead><tr>{section.table.headers.map(header => <th scope="col">{header}</th>)}</tr></thead><tbody>{section.table.rows.map(row => <tr>{row.map((cell,index) => index===0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>)}</tbody></table></div></>}
             {section.bullets && <ul>{section.bullets.map(bullet => <li>{bullet}</li>)}</ul>}
             {section.note && <aside class="article-note"><span>確認ポイント</span><p>{section.note}</p></aside>}
+            {section.offer && <div class="section-offer"><OfferCard id={section.offer.id} heading={section.offer.heading} notice={section.offer.notice} showBanner={false} /></div>}
           </section>)}
         </div>
         {g.category === 'internet' && <aside class="kagoshima-hub-link"><p>鹿児島県の光回線5社を、料金・工事費・セット割で比べるなら</p><a href="/hikari/kagoshima/">鹿児島県の光回線おすすめ比較を見る →</a></aside>}

@@ -11,6 +11,8 @@ export interface Guide {
   sections: {
     id: string; title: string; paragraphs: string[]; bullets?: string[];
     table?: { headers: string[]; rows: string[][] }; note?: string;
+    /** この見出しの下に広告カードを1枚だけ出す（offers.json の id）。脇役の案内に使う */
+    offer?: { id: string; heading: string; notice: string };
   }[];
   faqs: { q: string; a: string }[];
   sources: { label: string; url: string }[];
