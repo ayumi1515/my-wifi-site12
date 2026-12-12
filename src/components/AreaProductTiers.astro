@@ -6,15 +6,19 @@
 // 並び順は報酬ではなく、スマホ会社のセット割と使い方の条件で決める。
 import AffiliateButton from './AffiliateButton.astro';
 import regional from '../data/regional-fiber.json';
+import rentalPickup from '../data/rental-pickup.json';
+import { regionalLinesFor, toSlashDate } from '../lib/regional-lines';
 import { areaTiers, resolveList, resolveProduct } from '../lib/products';
 import { phrases } from '../lib/phrases';
 // 見出しは「｜」の後ろでも区切る（スマホの幅で1つのまとまりが長くなりすぎないように）
 const ph = (t: string) => t.split(/(?<=｜)/).flatMap((s) => phrases(s)).map((w) => `<span class="phrase">${w}</span>`).join('');
 
-interface Props { prefCode: string; prefName: string; placeName: string }
-const { prefCode, prefName, placeName } = Astro.props;
+interface Props { prefCode: string; prefName: string; placeName: string; municipalityCode?: string }
+const { prefCode, prefName, placeName, municipalityCode } = Astro.props;
 
-const regionalLines = (regional.prefectures as Record<string, { name: string; url: string; note?: string }[]>)[prefCode] ?? [];
+// 市区町村のページでは、公式の市町村の一覧に入っていない回線を候補に出さない（入っている回線を先に出す）
+const regionalLines = regionalLinesFor(prefCode, municipalityCode ? placeName : undefined).shown;
+const listedChecked = regionalLines.find((l) => l.municipalities && l.municipalitiesCheckedAt)?.municipalitiesCheckedAt;
 const regionalChecked = regional.checkedAt.replace(/-/g, '/');
 // BBIQは、料金と窓口の条件を確かめた県だけ広告。ほかは公式リンク
 const bbiqAd = areaTiers.fixed.bbiqAffiliatePrefectures.includes(prefCode) ? resolveProduct('bbiq') : null;
@@ -23,6 +27,12 @@ const routers = resolveList(areaTiers.homeRouter.items);
 const shortTerm = resolveList(areaTiers.shortTerm.items as string[]);
 // 漫画LP /manga/wifi-rental/ を公開したら、ここに '/manga/wifi-rental/' を入れる（それまでは出さない）
 const rentalMangaHref: string | null = '/manga/wifi-rental/';
+// 短期レンタル欄の先頭：主な駅・空港で今日借りて返せる場所（公式で確認した事実だけ）
+type Spot = { place: string; where: string; hours?: string; url?: string };
+const pickup = municipalityCode ? (rentalPickup.places as Record<string, { spots: Spot[]; delivery: string }>)[municipalityCode] : undefined;
+const pickupChecked = toSlashDate(rentalPickup.checkedAt);
+const rentalGuideHref = municipalityCode && rentalPickup.guideLinks.codePrefixes.some((c) => municipalityCode.startsWith(c)) ? rentalPickup.guideLinks.href : null;
+const prefCompareHref = municipalityCode && rentalPickup.prefCompareLinks.codes.includes(municipalityCode) ? `/hikari/area/${prefCode}/` : null;
 ---
 <section class="area-tiers" aria-labelledby="area-tiers-title">
   <h2 id="area-tiers-title">{placeName}で使い方から選ぶ、ネット回線の3つの種類</h2>
@@ -33,7 +43,7 @@ const rentalMangaHref: string | null = '/manga/wifi-rental/';
     <p class="at-pick">{areaTiers.fixed.lead}</p>
     {regionalLines.length > 0 && (
       <div class="at-regional">
-        <p class="at-sub">{prefName}で提供されている地域の光回線（各社の公式サイトで{regionalChecked}に確認。提供は一部の地域の場合があります）</p>
+        <p class="at-sub">{listedChecked ? <>{placeName}が公式の提供エリアの一覧に入っている地域の光回線を先にのせています（{toSlashDate(listedChecked)}に確認。番地や建物で使えないことがあります）</> : <>{prefName}で提供されている地域の光回線（各社の公式サイトで{regionalChecked}に確認。提供は一部の地域の場合があります）</>}</p>
         <ul>
           {regionalLines.map((l) => (
             bbiqAd && l.name === 'BBIQ'
@@ -43,6 +53,7 @@ const rentalMangaHref: string | null = '/manga/wifi-rental/';
         </ul>
       </div>
     )}
+    {prefCompareHref && <a class="at-more" href={prefCompareHref}>{prefName}の光回線をまとめてくらべる（県内の市町村ごとの確認先）→</a>}
     <p class="at-sub">全国のNTTの光回線を使う光コラボ（スマホのセット割で選ぶ）</p>
     <ul class="at-grid">
       {collab.map((c) => (
@@ -75,6 +86,28 @@ const rentalMangaHref: string | null = '/manga/wifi-rental/';
   {shortTerm.length > 0 && (
     <div class="at-tier" id="tier-rental">
       <h3><span class="at-num">3</span><span set:html={ph(areaTiers.shortTerm.title)} /></h3>
+      {rentalGuideHref && <a class="at-more at-first" href={rentalGuideHref}>熊本・宮崎で借りるなら：空港・駅の受け取り場所と、宅配との2週間の総額をくらべた記事を見る →</a>}
+      {pickup && (
+        <div class="at-today">
+          <p class="at-today-h">{placeName}の主な駅・空港で、今日借りて返せる場所</p>
+          <p class="at-today-src">WiFiBOX（テレコムスクエア）の公式の設置場所一覧で{pickupChecked}に確認した事実です。営業時間や空きは変わるので、行く前に公式で確かめてください。</p>
+          <ul>
+            {pickup.spots.map((sp) => (
+              <li><b>{sp.place}</b><span>{sp.where}</span>{sp.hours && <span class="at-hours">営業時間 {sp.hours}</span>}{sp.url && <a href={sp.url} target="_blank" rel="noopener">公式の場所のページ</a>}</li>
+            ))}
+          </ul>
+          <p class="at-today-h2">宅配レンタルとのちがい</p>
+          <table class="at-diff">
+            <thead><tr><th></th><th>駅・空港の受け取り機（WiFiBOX）</th><th>宅配レンタル（下の2社）</th></tr></thead>
+            <tbody>
+              <tr><th>受け取りまで</th><td>当日に予約して、その日に受け取れる（営業時間内）</td><td>{pickup.delivery}</td></tr>
+              <tr><th>料金の目安</th><td>{rentalPickup.boxPrice}（{pickupChecked}確認）</td><td>WiFiレンタル屋さん 1日390円から＋往復送料1,100円、WiFiレンタルどっとこむ 1日440円から＋受け取りの送料550円（11月29日・30日に公式で確認）</td></tr>
+              <tr><th>返し方</th><td>借りた場所とちがう受け取り機にも返せる</td><td>屋さんは同封のレターパックでポストへ。どっとこむはポストへ返すと返却手数料517円（11月29日・30日に公式で確認）</td></tr>
+            </tbody>
+          </table>
+          <p class="at-today-note">受け取り機は、予約と受け取りに自分のスマホの通信とQRコードの読み取りが要ります。</p>
+        </div>
+      )}
       <p class="at-pick">{areaTiers.shortTerm.lead}</p>
       <a class="at-more" href="/guides/hikari-koji-rental/">光回線の工事が引っ越しに間に合わないとき：各社の「開通までの無料レンタル」の条件を見る →</a>
       {rentalMangaHref && <a class="at-more" href={rentalMangaHref}>工事までのつなぎや、数日〜1か月の利用で迷ったら：漫画でわかる「損しないレンタル日数と返し方」を見る →</a>}
@@ -105,5 +138,20 @@ const rentalMangaHref: string | null = '/manga/wifi-rental/';
   .at-card :global(.application-cta) { font-size: 14.5px; padding: 10px 12px; min-height: 52px; }
   .at-nowrap { white-space: nowrap; }
   .at-more { display: inline-block; margin-top: 12px; min-height: 44px; padding: 10px 0; font-size: 14px; font-weight: 700; color: #175d50; text-decoration: underline; text-underline-offset: 3px; }
+  .at-more.at-first { margin-top: 6px; }
+  .at-today { margin-top: 12px; padding: 14px 16px; border: 1px solid #cfe3d8; border-radius: 10px; background: #f3faf6; }
+  .at-today-h { font-size: 16.5px; font-weight: 800; line-height: 1.6; color: #173d2b; }
+  .at-today-src, .at-today-note { margin-top: 6px; font-size: 13px; line-height: 1.75; color: #5d6f63; }
+  .at-today ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
+  .at-today li { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 8px; background: #fff; border: 1px solid #e1e9e3; font-size: 14px; line-height: 1.75; color: #2f4d3d; }
+  .at-today li b { font-size: 15.5px; color: #173d2b; }
+  .at-today .at-hours { font-weight: 700; color: #175d50; }
+  .at-today li a { width: fit-content; min-height: 44px; padding: 10px 0; font-weight: 700; color: #175d50; text-decoration: underline; text-underline-offset: 3px; }
+  .at-today-h2 { margin-top: 14px; font-size: 15.5px; font-weight: 800; color: #173d2b; }
+  .at-diff { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 13.5px; line-height: 1.7; background: #fff; }
+  .at-diff th, .at-diff td { border: 1px solid #dbe7df; padding: 8px 10px; vertical-align: top; text-align: left; }
+  .at-diff thead th { background: #e8f3ec; font-weight: 800; color: #173d2b; }
+  .at-diff tbody th { width: 6.5em; background: #f8fbf9; font-weight: 700; color: #2f4d3d; }
+  @media (max-width: 600px) { .at-diff thead { display: none; } .at-diff, .at-diff tbody, .at-diff tr, .at-diff th, .at-diff td { display: block; width: auto; } .at-diff tr { margin-bottom: 10px; } .at-diff tbody th { width: auto; background: #e8f3ec; font-weight: 800; color: #173d2b; } .at-diff td::before { display: block; font-weight: 800; color: #175d50; } .at-diff td:nth-of-type(1)::before { content: '駅・空港の受け取り機'; } .at-diff td:nth-of-type(2)::before { content: '宅配レンタル'; } }
   @media (max-width: 600px) { .area-tiers h2 { font-size: 22px; } .at-tier { padding: 14px; } }
 </style>
