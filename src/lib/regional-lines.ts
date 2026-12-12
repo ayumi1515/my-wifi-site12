@@ -9,6 +9,8 @@ export interface RegionalLine {
   municipalitiesCheckedAt?: string;
   // false：一覧の外の市区町村で「〇〇は使えますか？」の質問を出さない（その地域の人が探さない、地元だけの回線）
   askWhenOutside?: boolean;
+  // true：公式の提供都道府県の中でも一部の地域だけで、住所ごとに判定が分かれる回線（市区町村ごとの判定は書かない）
+  partial?: boolean;
 }
 
 const byPref = regional.prefectures as Record<string, RegionalLine[]>;

@@ -29,7 +29,7 @@ const shortTerm = resolveList(areaTiers.shortTerm.items as string[]);
 const rentalMangaHref: string | null = '/manga/wifi-rental/';
 // 短期レンタル欄の先頭：主な駅・空港で今日借りて返せる場所（公式で確認した事実だけ）
 type Spot = { place: string; where: string; hours?: string; url?: string };
-const pickup = municipalityCode ? (rentalPickup.places as Record<string, { spots: Spot[]; delivery: string }>)[municipalityCode] : undefined;
+const pickup = municipalityCode ? (rentalPickup.places as Record<string, { heading?: string; spots: Spot[]; delivery: string }>)[municipalityCode] : undefined;
 const pickupChecked = toSlashDate(rentalPickup.checkedAt);
 const rentalGuideHref = municipalityCode && rentalPickup.guideLinks.codePrefixes.some((c) => municipalityCode.startsWith(c)) ? rentalPickup.guideLinks.href : null;
 const prefCompareHref = municipalityCode && rentalPickup.prefCompareLinks.codes.includes(municipalityCode) ? `/hikari/area/${prefCode}/` : null;
@@ -47,7 +47,7 @@ const prefCompareHref = municipalityCode && rentalPickup.prefCompareLinks.codes.
         <ul>
           {regionalLines.map((l) => (
             bbiqAd && l.name === 'BBIQ'
-              ? <li class="at-card"><strong>{bbiqAd.name}</strong><span class="at-line">{bbiqAd.line}</span><AffiliateButton provider={bbiqAd} actionFirst={true} showBanner={false} building="house" ctaLabel="申込み窓口で提供エリア・条件を確認する →" notice="押しただけでは申込みになりません。戸建ての特典には、開通の期限・利用期間・口座登録などの条件があります。申込先で確認してください。" /></li>
+              ? <li class="at-card"><strong>{bbiqAd.name}</strong><span class="at-line">{bbiqAd.line}</span>{l.note && <span class="at-line">{l.note}</span>}<AffiliateButton provider={bbiqAd} actionFirst={true} showBanner={false} building="house" ctaLabel="申込み窓口で提供エリア・条件を確認する →" notice="押しただけでは申込みになりません。戸建ての特典には、開通の期限・利用期間・口座登録などの条件があります。申込先で確認してください。" /></li>
               : <li class="at-card"><strong>{l.name}</strong>{l.note && <span class="at-line">{l.note}</span>}<a class="at-official" href={l.url} target="_blank" rel="noopener">公式サイトで{placeName}の<span class="at-nowrap">提供エリアを確認する&nbsp;↗</span></a></li>
           ))}
         </ul>
@@ -89,7 +89,7 @@ const prefCompareHref = municipalityCode && rentalPickup.prefCompareLinks.codes.
       {rentalGuideHref && <a class="at-more at-first" href={rentalGuideHref}>熊本・宮崎で借りるなら：空港・駅の受け取り場所と、宅配との2週間の総額をくらべた記事を見る →</a>}
       {pickup && (
         <div class="at-today">
-          <p class="at-today-h">{placeName}の主な駅・空港で、今日借りて返せる場所</p>
+          <p class="at-today-h">{pickup.heading ?? `${placeName}の主な駅・空港`}で、今日借りて返せる場所</p>
           <p class="at-today-src">WiFiBOX（テレコムスクエア）の公式の設置場所一覧で{pickupChecked}に確認した事実です。営業時間や空きは変わるので、行く前に公式で確かめてください。</p>
           <ul>
             {pickup.spots.map((sp) => (

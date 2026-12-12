@@ -17,6 +17,8 @@ const wards = p.municipalities.filter((w) => w.parentCityCode === m.code);
 const wardCov = wards.map((w) => ({ w, c: (coverage.municipalities as Record<string, { coverage: number }>)[w.code]?.coverage })).filter((x) => x.c != null);
 // 公式の市町村の一覧にこの市区町村が入っていない回線は出さない（AreaProductTiers と同じ決まり）
 const lines = regionalLinesFor(p.code, m.name).shown;
+// 公式の市町村の一覧がない回線が入っているときは、「この市区町村で候補になる」と言い切らない
+const someUnlisted = lines.some((l) => !l.municipalities);
 const fmt = (n: number) => (Number.isInteger(n) ? `${n}` : n.toFixed(1));
 let comment = '';
 if (cov) {
@@ -48,8 +50,8 @@ if (cov) {
     )}
     {lines.length > 0 && (
       <div class="lf-lines">
-        <h3>{m.name}で候補になる、地域の光回線</h3>
-        <p>全国で使えるフレッツ光・光コラボ（ドコモ光など）のほかに、{m.name}では次の地域の光回線も候補になります。提供していない地区もあるので、公式サイトで住所を入れて確かめてください。</p>
+        <h3>{someUnlisted ? `${p.name}で提供されている、地域の光回線` : `${m.name}で候補になる、地域の光回線`}</h3>
+        <p>全国で使えるフレッツ光・光コラボ（ドコモ光など）のほかに、{someUnlisted ? `${p.name}では次の地域の光回線も提供されています。${m.name}の住所で使えるかは、公式サイトで住所を入れて確かめてください。` : `${m.name}では次の地域の光回線も候補になります。提供していない地区もあるので、公式サイトで住所を入れて確かめてください。`}</p>
         <ul>{lines.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.name}</a>{l.note && <span>{l.note}</span>}</li>)}</ul>
       </div>
     )}

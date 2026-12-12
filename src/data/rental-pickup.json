@@ -1,49 +1,263 @@
 {
   "checkedAt": "2026-12-12",
-  "note": "短期レンタル欄の先頭に出す「今日借りて返せる場所」。WiFiBOX（テレコムスクエア）の公式の設置場所一覧と各場所のページで確認した事実だけを書く。宅配の届く日は WiFiレンタル屋さんのスピード配送ページ（2026-12-12 10:53時点の表示）。どっとこむの公式は12/12に開けなかったため、11/30の確認内容（offers.json）を使う。",
+  "note": "短期レンタル欄の先頭に出す「今日借りて返せる場所」。WiFiBOX（テレコムスクエア）の公式の設置場所一覧と各場所のページで確認した事実だけを書く。宅配の届く日は、WiFiレンタル屋さんのスピード配送ページと、WiFiレンタルどっとこむの宅配受取ページ（どちらも2026-12-12に確認）。heading は、駅・空港がその区の外にあるページで見出しの地名を差しかえるときに使う。",
   "sources": {
     "wifibox": "https://wifibox-jp.telecomsquare.net/location_list.php",
-    "yasanDelivery": "https://www.rental-store.jp/delivery"
+    "yasanDelivery": "https://www.rental-store.jp/delivery",
+    "dotcomDelivery": "https://www.wifi-rental.com/homedelivery",
+    "wifiboxPrice": "https://wifibox.telecomsquare.co.jp/pages/price",
+    "apaMatsuyamashi": "https://www.apahotel.com/hotel/shikoku/ehime/matsuyamashi-ekimae/"
   },
-  "boxPrice": "1日300円（200MB）〜840円（無制限・1日3GBを超えると1Mbps）",
+  "boxPrice": "1日300円（200MB）〜840円（無制限・1日3GBを超えると1Mbps）。速度制限のない完全無制限は1日1,390円",
   "places": {
     "45201": {
       "spots": [
-        { "place": "JR宮崎駅", "where": "WiFiBOX（セルフの受け取り機）：アミュプラザみやざき／ひむか きらめき市場（JR宮崎駅 西口側・西側通路）", "hours": "5:00〜23:59", "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=376" },
-        { "place": "宮崎空港", "where": "WiFiBOXの一覧に、宮崎空港の受け取り機はありません。宮崎駅で受け取るか、宅配レンタルを使います。" }
+        {
+          "place": "JR宮崎駅",
+          "where": "WiFiBOX（セルフの受け取り機）：アミュプラザみやざき／ひむか きらめき市場（JR宮崎駅 西口側・西側通路）",
+          "hours": "5:00〜23:59",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=376"
+        },
+        {
+          "place": "宮崎空港",
+          "where": "WiFiBOXの一覧に、宮崎空港の受け取り機はありません。宮崎駅で受け取るか、宅配レンタルを使います。"
+        }
       ],
-      "delivery": "九州は、WiFiレンタル屋さんだと注文の翌々日に届く目安です（17時までの注文。12月12日の公式の表示）。WiFiレンタルどっとこむは、九州も最短で翌日に届く目安です（11月30日確認）。"
+      "delivery": "九州は、WiFiレンタル屋さんだと注文の翌々日に届く目安です（17時までの注文）。WiFiレンタルどっとこむは、宮崎県も最短で翌日に届く目安です（16時までの注文）。どちらも12月12日の公式の表示です。"
     },
     "09201": {
       "spots": [
-        { "place": "JR宇都宮駅", "where": "WiFiBOX（セルフの受け取り機）：ベックスコーヒーショップ 宇都宮（JR宇都宮駅 新幹線改札の横）", "hours": "平日6:30〜20:00、土日祝6:30〜19:00", "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=126" },
-        { "place": "東武宇都宮駅", "where": "駅の中に WiFiBOX の受け取り機はありません。いちばん近いのは、東武宇都宮駅から歩いて6分の「スマホ修理工房 宇都宮中央店」（昼休憩あり・定休日は店に準じる）。", "hours": "10:00〜19:00", "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=225" }
+        {
+          "place": "JR宇都宮駅",
+          "where": "WiFiBOX（セルフの受け取り機）：ベックスコーヒーショップ 宇都宮（JR宇都宮駅 新幹線改札の横）",
+          "hours": "平日6:30〜20:00、土日祝6:30〜19:00",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=126"
+        },
+        {
+          "place": "東武宇都宮駅",
+          "where": "駅の中に WiFiBOX の受け取り機はありません。東武宇都宮駅から歩いて6分の「スマホ修理工房 宇都宮中央店」で借りられます（昼休憩あり・定休日は店に準じる）。",
+          "hours": "10:00〜19:00",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=225"
+        }
       ],
-      "delivery": "栃木県は、WiFiレンタル屋さんだと注文の翌日に届く目安です（17時までの注文。12月12日の公式の表示）。WiFiレンタルどっとこむも、最短で翌日に届く目安です（11月30日確認）。"
+      "delivery": "栃木県は、WiFiレンタル屋さんだと注文の翌日に届く目安です（17時までの注文）。WiFiレンタルどっとこむも、最短で翌日に届く目安です（16時までの注文）。どちらも12月12日の公式の表示です。"
     },
     "01204": {
       "spots": [
-        { "place": "JR旭川駅", "where": "駅の中に WiFiBOX の受け取り機はありません。いちばん近いのは、JR旭川駅北口から歩いて3分の「東横INN旭川駅前一条通」のフロントロビー（泊まらない人も使えます）。", "hours": "24時間", "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=754" },
-        { "place": "旭川空港", "where": "WiFiBOX（セルフの受け取り機）：国内線ターミナル1階 到着ロビー（総合案内の横・出入口3の近く）", "hours": "7:30〜20:00", "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=5" }
+        {
+          "place": "JR旭川駅",
+          "where": "駅の中に WiFiBOX の受け取り機はありません。JR旭川駅北口から歩いて3分の「東横INN旭川駅前一条通」のフロントロビーで借りられます（泊まらない人も使えます）。",
+          "hours": "24時間",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=754"
+        },
+        {
+          "place": "旭川空港",
+          "where": "WiFiBOX（セルフの受け取り機）：国内線ターミナル1階 到着ロビー（総合案内の横・出入口3の近く）",
+          "hours": "7:30〜20:00",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=5"
+        }
       ],
-      "delivery": "北海道は、WiFiレンタル屋さんだと注文の翌々日に届く目安です（17時までの注文。12月12日の公式の表示）。WiFiレンタルどっとこむの北海道の届く日は、公式で確かめてください。"
+      "delivery": "北海道は、WiFiレンタル屋さん（17時までの注文）も、WiFiレンタルどっとこむ（16時までの注文）も、最短で注文の翌々日に届く目安です。どちらも12月12日の公式の表示です。"
     },
     "38201": {
       "spots": [
-        { "place": "JR松山駅", "where": "WiFiBOX（セルフの受け取り機）：JR松山駅 松山市観光案内所（JR松山駅から歩いて約1分）", "hours": "4:50〜24:00", "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=388" },
-        { "place": "伊予鉄 松山市駅", "where": "駅の中に WiFiBOX の受け取り機はありません。一覧で「松山市駅」が最寄りとされているのは、松山市駅から車で約5分の「アパホテル〈松山城西〉」（泊まらない人も使えます）。", "hours": "24時間", "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=659" },
-        { "place": "松山空港", "where": "WiFiBOX（セルフの受け取り機）：1階 国際線到着ロビー（Peach・中国東方航空のカウンターの向かい）", "hours": "6:00〜21:30", "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=34" }
+        {
+          "place": "JR松山駅",
+          "where": "WiFiBOX（セルフの受け取り機）：JR松山駅 松山市観光案内所（JR松山駅から歩いて約1分）",
+          "hours": "4:50〜24:00",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=388"
+        },
+        {
+          "place": "伊予鉄 松山市駅",
+          "where": "駅の中に WiFiBOX の受け取り機はありません。松山市駅の北口から歩いて3分の「アパホテル〈松山市駅前〉」のフロントロビーで借りられます（泊まらない人も使えます。駅からの時間はホテルの公式サイト）。",
+          "hours": "24時間",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=850"
+        },
+        {
+          "place": "松山空港",
+          "where": "WiFiBOX（セルフの受け取り機）：1階 国際線到着ロビー（Peach・中国東方航空のカウンターの向かい）",
+          "hours": "6:00〜21:30",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=34"
+        }
       ],
-      "delivery": "愛媛県は、WiFiレンタル屋さんだと注文の翌日の14時以降に届く目安です（17時までの注文。12月12日の公式の表示）。WiFiレンタルどっとこむも、四国は最短で翌日に届く目安です（11月30日確認）。"
+      "delivery": "愛媛県は、WiFiレンタル屋さんだと注文の翌日の14時以降に届く目安です（17時までの注文）。WiFiレンタルどっとこむも、最短で翌日に届く目安です（16時までの注文）。どちらも12月12日の公式の表示です。"
+    },
+    "22101": {
+      "heading": "静岡市の主な駅",
+      "spots": [
+        {
+          "place": "JR静岡駅（駅の中）",
+          "where": "WiFiBOX（セルフの受け取り機）：スマホ修理工房 アスティ静岡店（静岡駅構内のASTY静岡 西館・セントラルストリート沿い）",
+          "hours": "10:00〜20:00（臨時休業あり）",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=56"
+        },
+        {
+          "place": "JR静岡駅・静岡鉄道 新静岡駅",
+          "where": "WiFiBOX（セルフの受け取り機）：アパホテル〈静岡駅北〉（静岡駅北口から歩いて5分・新静岡駅から歩いて8分）（泊まらない人も使えます）",
+          "hours": "24時間",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=666"
+        },
+        {
+          "place": "JR清水駅",
+          "where": "WiFiBOX（セルフの受け取り機）：東横INN静岡清水駅前 フロントロビー（清水駅西口から歩いて5分）（泊まらない人も使えます）",
+          "hours": "24時間",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=902"
+        },
+        {
+          "place": "富士山静岡空港",
+          "where": "WiFiBOXの一覧に、富士山静岡空港の受け取り機はありません。静岡駅で受け取るか、宅配レンタルを使います。"
+        }
+      ],
+      "delivery": "静岡県は、WiFiレンタル屋さんだと注文の翌日に届く目安です（17時までの注文）。WiFiレンタルどっとこむも、最短で翌日に届く目安です（16時までの注文）。どちらも12月12日の公式の表示です。"
+    },
+    "22102": {
+      "heading": "静岡市の主な駅",
+      "spots": [
+        {
+          "place": "JR静岡駅（駅の中）",
+          "where": "WiFiBOX（セルフの受け取り機）：スマホ修理工房 アスティ静岡店（静岡駅構内のASTY静岡 西館・セントラルストリート沿い）",
+          "hours": "10:00〜20:00（臨時休業あり）",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=56"
+        },
+        {
+          "place": "JR静岡駅・静岡鉄道 新静岡駅",
+          "where": "WiFiBOX（セルフの受け取り機）：アパホテル〈静岡駅北〉（静岡駅北口から歩いて5分・新静岡駅から歩いて8分）（泊まらない人も使えます）",
+          "hours": "24時間",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=666"
+        },
+        {
+          "place": "JR清水駅",
+          "where": "WiFiBOX（セルフの受け取り機）：東横INN静岡清水駅前 フロントロビー（清水駅西口から歩いて5分）（泊まらない人も使えます）",
+          "hours": "24時間",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=902"
+        },
+        {
+          "place": "富士山静岡空港",
+          "where": "WiFiBOXの一覧に、富士山静岡空港の受け取り機はありません。静岡駅で受け取るか、宅配レンタルを使います。"
+        }
+      ],
+      "delivery": "静岡県は、WiFiレンタル屋さんだと注文の翌日に届く目安です（17時までの注文）。WiFiレンタルどっとこむも、最短で翌日に届く目安です（16時までの注文）。どちらも12月12日の公式の表示です。"
+    },
+    "19201": {
+      "spots": [
+        {
+          "place": "JR甲府駅（駅ビル）",
+          "where": "WiFiBOX（セルフの受け取り機）：スマホ修理工房 セレオ甲府店（セレオ甲府3F・甲府駅2F直結）",
+          "hours": "10:00〜20:00（臨時休業あり）",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=221"
+        },
+        {
+          "place": "JR甲府駅 南口",
+          "where": "WiFiBOX（セルフの受け取り機）：ニッポンレンタカー甲府駅前（南口を出て左手に歩いて1分・山梨交通ビル1F。駐車場はレンタカーの利用者専用なので、自分の車では行けません）",
+          "hours": "8:00〜20:00",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=148"
+        }
+      ],
+      "heading": "甲府市の主な駅",
+      "delivery": "山梨県は、WiFiレンタル屋さんだと注文の翌日に届く目安です（17時までの注文）。WiFiレンタルどっとこむも、最短で翌日に届く目安です（16時までの注文）。どちらも12月12日の公式の表示です。"
+    },
+    "15107": {
+      "heading": "西区の外にある、新潟市の主な駅・空港",
+      "spots": [
+        {
+          "place": "JR新潟駅 万代口",
+          "where": "WiFiBOX（セルフの受け取り機）：東横INN新潟駅前 フロントロビー（万代口から歩いて約1分）（泊まらない人も使えます）",
+          "hours": "24時間",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=429"
+        },
+        {
+          "place": "JR新潟駅 東口",
+          "where": "WiFiBOX（セルフの受け取り機）：ビックカメラ新潟店 3F（新潟駅東口3F・入口の近く）",
+          "hours": "10:00〜21:00",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=711"
+        },
+        {
+          "place": "新潟空港",
+          "where": "WiFiBOX（セルフの受け取り機）：1階 国際線到着ロビー（宅配カウンターの近く）",
+          "hours": "9:00〜19:30（空港の開館時間内）",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=19"
+        }
+      ],
+      "delivery": "新潟県は、WiFiレンタル屋さんだと注文の翌日に届く目安です（17時までの注文）。WiFiレンタルどっとこむも、最短で翌日に届く目安です（16時までの注文）。どちらも12月12日の公式の表示です。"
+    },
+    "07203": {
+      "spots": [
+        {
+          "place": "JR郡山駅（駅ビル）",
+          "where": "WiFiBOX（セルフの受け取り機）：スマホ修理工房 アティ郡山店（アティ郡山1F・ATMの隣）",
+          "hours": "11:00〜19:00（木曜休み・臨時休業あり）",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=65"
+        },
+        {
+          "place": "JR郡山駅 西口",
+          "where": "WiFiBOX（セルフの受け取り機）：アパホテル〈郡山駅前〉（西口から歩いて2分）（泊まらない人も使えます）",
+          "hours": "24時間",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=643"
+        },
+        {
+          "place": "福島空港",
+          "where": "WiFiBOX（セルフの受け取り機）：1階 総合案内カウンターの上（国内線到着ロビー）",
+          "hours": "6:30〜21:00",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=10"
+        }
+      ],
+      "delivery": "福島県は、WiFiレンタル屋さんだと注文の翌日の14時以降に届く目安です（17時までの注文）。WiFiレンタルどっとこむも、最短で翌日に届く目安です（16時までの注文）。どちらも12月12日の公式の表示です。"
+    },
+    "21202": {
+      "heading": "大垣市の主な駅",
+      "spots": [
+        {
+          "place": "JR大垣駅 南口",
+          "where": "駅の中に WiFiBOX の受け取り機はありません。南口から歩いて1分の「アパホテル〈大垣駅前〉」で借りられます（泊まらない人も使えます）。",
+          "hours": "24時間",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=629"
+        }
+      ],
+      "delivery": "岐阜県は、WiFiレンタル屋さんだと注文の翌日に届く目安です（17時までの注文）。WiFiレンタルどっとこむも、最短で翌日に届く目安です（16時までの注文）。どちらも12月12日の公式の表示です。"
+    },
+    "33100": {
+      "spots": [
+        {
+          "place": "JR岡山駅（さんすて岡山）",
+          "where": "WiFiBOX（セルフの受け取り機）：日本旅行TiS岡山支店（さんすて岡山1F。営業時間の外は、受け取りも返却もできません）",
+          "hours": "10:00〜17:30",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=323"
+        },
+        {
+          "place": "JR岡山駅 東口",
+          "where": "WiFiBOX（セルフの受け取り機）：ビックカメラ岡山駅前店 B1F（岡山駅東口の地下1階・入口の近く、携帯コーナーの前）",
+          "hours": "10:00〜20:30",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=710"
+        },
+        {
+          "place": "JR岡山駅 東口（24時間）",
+          "where": "WiFiBOX（セルフの受け取り機）：アパホテル〈岡山駅前〉（東口から歩いて6分）（泊まらない人も使えます）",
+          "hours": "24時間",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=654"
+        },
+        {
+          "place": "岡山桃太郎空港",
+          "where": "WiFiBOX（セルフの受け取り機）：1階 国内線到着ロビー（総合案内所の隣）",
+          "hours": "6:00〜22:00",
+          "url": "https://wifibox-jp.telecomsquare.net/location_details.php?locationID=30"
+        }
+      ],
+      "delivery": "岡山県は、WiFiレンタル屋さんだと注文の翌日の14時以降に届く目安です（17時までの注文）。WiFiレンタルどっとこむも、最短で翌日に届く目安です（16時までの注文）。どちらも12月12日の公式の表示です。"
     }
   },
   "guideLinks": {
     "note": "熊本市の各区と宮崎市は、熊本・宮崎のレンタル専用記事への案内を短期レンタル欄の先頭に出す",
     "href": "/guides/kumamoto-miyazaki-pocket-wifi-rental/",
-    "codePrefixes": ["431", "45201"]
+    "codePrefixes": [
+      "431",
+      "45201"
+    ]
   },
   "prefCompareLinks": {
     "note": "「栃木 光回線」で表示があった市は、光回線の欄から県のページへ案内する",
-    "codes": ["09201", "09208"]
+    "codes": [
+      "09201",
+      "09208"
+    ]
   }
 }
